@@ -5,11 +5,11 @@ Painel com o estoque disponível e o giro de vendas dos itens em oferta do ciclo
 ## Como publicar no GitHub Pages
 
 1. Crie um repositório (de preferência **privado** ou da organização: o painel tem faturamento e estoque por loja).
-2. Suba os arquivos desta pasta (`index.html`, `README.md` e `.nojekyll`) na raiz do repositório.
+2. Suba os arquivos desta pasta na raiz do repositório: `index.html` e `dados1.js` a `dados5.js` (o painel precisa de todos juntos, na mesma pasta). Pode subir um ou dois por vez.
 3. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)` e salve.
 4. Em alguns minutos o link aparece na mesma tela (`https://<organização>.github.io/<repositório>/`).
 
-O painel é um arquivo só, sem dependências externas: também abre direto no navegador com dois cliques no `index.html`.
+O painel não tem dependências externas: também abre direto no navegador com dois cliques no `index.html`, desde que os arquivos `dados*.js` estejam na mesma pasta.
 
 ## O que tem no painel
 
@@ -28,4 +28,4 @@ O painel é um arquivo só, sem dependências externas: também abre direto no n
 - **Descontos ativos:** ofertas regulares só com desconto de 15% ou mais, mais o Malbec Des Col V7 (9%). Mecânicas condicionadas (combo, compre e leve, compre 2+, progressiva, flash promo), boleto turbinado, live/in company e ações de revendedor não contam. Lançamentos: todos com desconto ativo (desconto da campanha de lançamento).
 - **Situação do item:** Risco de ruptura = o estoque acaba antes de 25/12 no ritmo atual; Giro baixo = giro projetado até 25/12 abaixo de 50%; No ritmo = giro projetado de 50% ou mais sem faltar estoque.
 
-Para atualizar, gere um novo `index.html` com os arquivos do dia e substitua o arquivo no repositório.
+Para atualizar, gere novos `index.html` e `dados*.js` com os arquivos do dia e substitua todos no repositório.
