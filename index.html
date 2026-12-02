@@ -114,7 +114,7 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <script src="dados5.js"></script>
 <script type="module">
 const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(t)})();
-const DIAS_DEC=1.4, DIAS_LANC=9.4, DIAS_REST=23.6, GIRO_MIN=0.5; // lançamentos: 23/11 a 02/12 ≈ 9,4 dias // 01/12 inteiro + 02/12 até ~14h ; restante até 25/12
+const DIAS_DEC=1.7, DIAS_LANC=9.7, DIAS_REST=23.3, GIRO_MIN=0.5; // lançamentos: 23/11 a 02/12 ≈ 9,4 dias // 01/12 inteiro + 02/12 até ~18h ; restante até 25/12
 const S=DATA.stores, I=DATA.items, F=DATA.facts;
 const nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -166,16 +166,16 @@ function kpiBlock(t,title,hint,mode){const M=mode||'of';const vl={of:'Vendido de
  <div class="kpi"><div class="l">Dias de estoque no ritmo</div><div class="v">${isFinite(t.dias)?num(t.dias):'–'}</div><div class="d">faltam ${nf1.format(DIAS_REST)} dias até 25/12</div></div>
  <div class="kpi"><div class="l">Sobra projetada 25/12</div><div class="v">${num(t.sobra)}</div><div class="d">${t.ea>0?pct(t.sobra/t.ea)+' do estoque atual':''}</div></div>
  </div><div class="hint" style="margin:10px 0 0">${num(t.itens)} itens com estoque ou venda · ${num(t.risco)} em risco de ruptura · ${num(t.semv)} sem nenhuma venda</div></div>`}
-function meters(byP,key,fmt){const rows=[...byP.entries()].sort((a,b)=>(b[1][key]||0)-(a[1][key]||0));const mx=Math.max(...rows.map(r=>r[1][key]||0),1e-9);
-  return rows.map(([p,a])=>`<div class="meter" data-tip="${p}: giro ${pct(a.giro)} · vendido ${num(a.v)} · estoque ${num(a.ea)}"><div>${p}</div><div class="bar"><span style="width:${Math.max(0,(a[key]||0)/mx*100)}%"></span></div><div class="fig">${fmt(a[key])}</div></div>`).join('')}
+function meters(byP,key,fmt){const rows=[...byP.entries()].sort((a,b)=>(b[1][key]||0)-(a[1][key]||0));const mx=key==='giro'?1:Math.max(...rows.map(r=>r[1][key]||0),1e-9);
+  return rows.map(([p,a])=>`<div class="meter" data-tip="${p}: giro ${pct(a.giro)} · vendido ${num(a.v)} · estoque ${num(a.ea)}"><div>${p}</div><div class="bar"><span style="width:${Math.min(100,Math.max(0,(a[key]||0)/mx*100))}%"></span></div><div class="fig">${fmt(a[key])}</div></div>`).join('')}
 function topList(byI,fn,cmp,n,cols){const r=[...byI.entries()].filter(([i,a])=>fn(a)).sort((x,y)=>cmp(x[1],y[1])).slice(0,n);
   if(!r.length)return '<div class="hint">Nenhum item.</div>';
   return `<table><thead><tr><th>Item</th>${cols.map(c=>`<th class="num">${c[0]}</th>`).join('')}</tr></thead><tbody>${r.map(([i,a])=>`<tr class="click" data-i="${i}"><td class="desc">${I[i][1]} <span class="pill">${I[i][0]}</span></td>${cols.map(c=>`<td class="num">${c[1](a)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function geral(){const o=compute(0),l=compute(1),k=compute(2);
   let h=`<div class="grid2">${kpiBlock(o.tot,'Ofertas regulares','Itens regulares com desconto ativo ≥ 15% (e Malbec 9%)')}${kpiBlock(l.tot,'Lançamentos','18 SKUs, todos com desconto ativo · venda antecipada de 23 a 30/11 + ciclo','la')}</div>
-  <div class="grid2" style="margin-top:16px">${kpiBlock(k.tot,'Kits de Natal','47 kits de Natal do ciclo 17 · vendas desde 22/09 · sem desconto ativo','kit')}<div class="card"><h2>Giro por praça · Kits</h2><div class="hint">vendido desde 22/09 ÷ (estoque atual + vendido)</div>${meters(k.byP,'giro',pct)}</div></div>`;
-  h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Giro por praça · Ofertas regulares</h2><div class="hint">vendido ÷ (estoque atual + vendido)</div>${meters(o.byP,'giro',pct)}</div>
-  <div class="card"><h2>Giro por praça · Lançamentos</h2><div class="hint">vendido desde o lançamento ÷ (estoque atual + vendido)</div>${meters(l.byP,'giro',pct)}</div></div>`;
+  <div class="grid2" style="margin-top:16px">${kpiBlock(k.tot,'Kits de Natal','47 kits de Natal do ciclo 17 · vendas desde 22/09 · sem desconto ativo','kit')}<div class="card"><h2>Giro por praça · Kits</h2><div class="hint">vendido desde 22/09 ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, azul = parte já vendida</div>${meters(k.byP,'giro',pct)}</div></div>`;
+  h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Giro por praça · Ofertas regulares</h2><div class="hint">vendido ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, azul = parte já vendida</div>${meters(o.byP,'giro',pct)}</div>
+  <div class="card"><h2>Giro por praça · Lançamentos</h2><div class="hint">vendido desde o lançamento ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, azul = parte já vendida</div>${meters(l.byP,'giro',pct)}</div></div>`;
   const cols=[['Vendido',a=>num(a.v)],['Giro',a=>pct(a.giro)],['Estoque',a=>num(a.ea)]];
   h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Ofertas que mais venderam</h2>${topList(o.byI,a=>a.v>0,(x,y)=>y.v-x.v,10,cols)}</div>
   <div class="card"><h2>Ofertas com mais estoque sem giro</h2><div class="hint">Maior sobra projetada para 25/12</div>${topList(o.byI,a=>a.ea>0,(x,y)=>y.sobra-x.sobra,10,[['Sobra proj.',a=>num(a.sobra)],['Vendido',a=>num(a.v)],['Giro',a=>pct(a.giro)]])}</div></div>`;
