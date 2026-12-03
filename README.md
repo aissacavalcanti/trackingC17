@@ -16,6 +16,7 @@ O painel é um arquivo só, sem dependências externas: também abre direto no n
 - **Visão geral:** indicadores de ofertas regulares e lançamentos, giro por praça, itens que mais venderam, itens com mais sobra e itens com risco de ruptura.
 - **Ofertas regulares** e **Lançamentos:** tabela por item (clique na linha para ver por praça e loja) e botão para baixar CSV. Todas as tabelas têm linha de total.
 - **Kits:** os 47 kits de Natal do ciclo, com estoque do saldo de kits de 02/12, vendas desde 22/09 e giro por item, praça e loja.
+- **Mais vendidos:** ranking dos itens por receita ou unidades vendidas no ciclo desde 01/12, com a venda de cada dia, a evolução em mini barras e a variação de posição no ranking.
 - **Potencial por praça:** cards com os totais (potencial total, ofertas, lançamentos, preço cheio, receita projetada e conversão) e potencial de receita do estoque disponível (preço com desconto) e receita projetada até 25/12, separando ofertas regulares, lançamentos e kits.
 - **Lojas:** estoque, venda e giro por loja (todos os grupos juntos ou ofertas, lançamentos e kits separados), além da participação desses itens no faturamento da loja.
 - Os filtros de praça, canal, loja, categoria e busca valem em todas as abas.
