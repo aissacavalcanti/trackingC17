@@ -114,7 +114,7 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <script src="dados5.js"></script>
 <script type="module">
 const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(t)})();
-const DIAS_DEC=2.2, DIAS_LANC=10.2, DIAS_REST=22.8, GIRO_MIN=0.5; // lançamentos e kits: 23/11 a 03/12 ≈ 10,2 dias // 01 e 02/12 inteiros + 03/12 até ~11h30 ; restante até 25/12
+const DIAS_DEC=2.5, DIAS_LANC=10.5, DIAS_REST=22.5, GIRO_MIN=0.5; // lançamentos e kits: 23/11 a 03/12 ≈ 10,5 dias // 01 e 02/12 inteiros + 03/12 até ~16h ; restante até 25/12
 const S=DATA.stores, I=DATA.items, F=DATA.facts;
 const nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -235,7 +235,7 @@ function ajuda(){return `<div class="card note"><h2>Como ler</h2><ul>
 <li><b>Kits de Natal</b>: os 47 kits do ciclo 17, com estoque do saldo de 03/12 e vendas desde 22/09 (início das vendas). Giro = vendido desde 22/09 ÷ (estoque atual + vendido); ritmo = vendas de 23/11 a 03/12 ÷ ${nf1.format(DIAS_LANC)} dias. Kits não têm desconto ativo, então o potencial é a preço cheio. Os 11 kits Eudora vêm com preço zerado no saldo; para eles usei o preço médio de venda do relatório ABC desde 01/11.</li>
 <li><b>Lançamentos</b>: as 18 SKUs de lançamento, analisadas à parte; todas com desconto ativo (a regra dos 15% não vale para lançamentos; usei o desconto da campanha de lançamento). Como foram antecipados, a venda de 23 a 30/11 entra no giro: <b>estoque no lançamento</b> = estoque de 01/12 + venda antecipada; <b>giro desde o lançamento</b> = (antecipado + ciclo) ÷ estoque no lançamento. Ritmo, dias de estoque e sobra usam só a venda do ciclo.</li>
 <li><b>Estoque atual</b>: saldo de estoque de 03/12 por loja. Para calcular o giro, o estoque de partida é o estoque atual + o que já foi vendido (lançamentos: + venda antecipada).</li>
-<li><b>Vendido</b>: relatório ABC de venda por SKU e loja, 01/12 e 02/12 (dias inteiros) e 03/12 (até ~11h30).</li>
+<li><b>Vendido</b>: relatório ABC de venda por SKU e loja, 01/12 e 02/12 (dias inteiros) e 03/12 (até ~16h).</li>
 <li><b>Giro</b> = vendido ÷ (estoque atual + vendido).</li>
 <li><b>Ritmo</b>: ofertas = vendido ÷ ${nf1.format(DIAS_DEC)} dias do ciclo; lançamentos = vendido desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. <b>Ritmo vs VMD</b> (só ofertas) compara com a venda média diária histórica.</li>
 <li><b>Dias de estoque</b> = estoque atual ÷ ritmo. <b>Sobra projetada 25/12</b> = por loja, estoque atual − ritmo × ${nf1.format(DIAS_REST)} dias restantes (sem passar do estoque).</li>
