@@ -3,31 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciclo 17 · Estoque e giro das ofertas</title>
+<title>Ciclo 17 · Estoque e giro | Gentil Negócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
-  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2de;
-  --text-primary:#191919; --text-secondary:#666666; --text-muted:#8a8a8a;
-  --series-1:#257de0; --track:#e6eefa;
-  --good:#008a17; --warn:#b26b00; --crit:#d23c3d; --neutral:#6b6b6b;
-  --accent:#1f4e78;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme: dark;
-    --bg:#121212; --surface-1:#1b1b1b; --surface-2:#242424; --border:#333333;
-    --text-primary:#efefef; --text-secondary:#a8a8a8; --text-muted:#8a8a8a;
-    --series-1:#338ced; --track:#1e2d40;
-    --good:#0aac23; --warn:#e0a030; --crit:#eb6263; --neutral:#9c9c9c;
-    --accent:#7fb0e0;
-  }
+  --navy:#0d2b4e; --navy-2:#123a63; --teal:#0b8a7a; --green:#00b383; --lime:#c6e83c;
+  --bg:#f7f8fa; --surface-1:#ffffff; --surface-2:#f1f4f7; --border:#e3e8ee;
+  --text-primary:#0d2b4e; --text-secondary:#5b6b7d; --text-muted:#8a97a6;
+  --series-1:#0b8a7a; --track:#e6ebf0; --hl:#e7f6f1;
+  --good:#00875a; --warn:#b26b00; --crit:#d23c3d; --neutral:#6b7785;
+  --accent:#00b383;
+  --grad:linear-gradient(90deg,#0d2b4e 0%,#0b6e6e 55%,#00b383 100%);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text-primary);font-size:14px;line-height:1.4}
-header{padding:20px 24px 8px}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--text-secondary);font-size:13px}
+body{margin:0;font-family:Montserrat,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text-primary);font-size:14px;line-height:1.4}
+header{padding:18px 24px 0;background:#fff;display:flex;align-items:center;gap:20px}
+header .logo{height:56px;width:auto;flex:none}
+header .ttl{flex:1;min-width:0}
+h1{font-size:26px;font-weight:800;letter-spacing:.2px;margin:0;text-transform:uppercase;color:var(--navy)}
+h1 .sep{font-weight:400;color:var(--navy);margin:0 6px}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gline{height:4px;margin:12px 0 0;background:linear-gradient(90deg,#c6e83c 0%,#00b383 35%,#0b6e6e 65%,#0d2b4e 100%);border-radius:2px}
+.sub{color:var(--text-secondary);font-size:13px;font-weight:500;margin-top:6px}
 .filters{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 24px;border-bottom:1px solid var(--border)}
 .filters label{font-size:12px;color:var(--text-secondary);display:flex;flex-direction:column;gap:2px}
 select,input[type=search]{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary);min-width:150px}
@@ -35,36 +34,42 @@ input[type=search]{min-width:220px}
 button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary);cursor:pointer}
 button:hover{background:var(--surface-2)}
 .tabs{display:flex;gap:4px;padding:12px 24px 0;flex-wrap:wrap}
-.tab{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;font-weight:600;color:var(--text-secondary)}
-.tab.on{color:var(--text-primary);border-bottom-color:var(--accent)}
+.tab{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;font-size:12px;letter-spacing:.3px}
+.tab.on{color:var(--navy);border-bottom-color:var(--green)}
 main{padding:16px 24px 48px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:16px}
-.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px}
-.card h2{font-size:16px;margin:0 0 2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(13,43,78,.06)}
+.card h2{font-size:16px;font-weight:800;margin:0 0 2px;color:var(--navy);text-transform:uppercase;letter-spacing:.3px}
 .card h3{font-size:14px;margin:16px 0 8px}
 .card .hint{font-size:12px;color:var(--text-secondary);margin-bottom:12px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kpi{background:var(--surface-2);border-radius:8px;padding:10px 12px}
-.kpi .l{font-size:12px;color:var(--text-secondary)}
-.kpi .v{font-size:22px;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;background:var(--grad);border-radius:3px 3px 0 0;opacity:.85}
+.kpi.hl{background:var(--grad);border:none;color:#fff}
+.kpi.hl::after{display:none}
+.kpi.hl .l,.kpi.hl .d,.kpi.hl .v{color:#fff}
+.kpi.hl .l{opacity:.9}
+.kpi .l{font-size:11px;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:clamp(17px,1.55vw,24px);white-space:nowrap;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}
 .kpi .d{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .meter{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:8px;margin:5px 0;font-size:13px}
 .meter .bar{height:10px;background:var(--track);border-radius:5px;position:relative;overflow:hidden}
-.meter .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--series-1);border-radius:0 4px 4px 0}
+.meter .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--grad);border-radius:0 5px 5px 0}
 .meter .fig{text-align:right;font-variant-numeric:tabular-nums}
 .meter:hover{background:var(--surface-2)}
-.spk{display:inline-flex;align-items:flex-end;gap:3px;height:22px;vertical-align:middle}.spk i{display:block;width:9px;background:var(--series-1);border-radius:2px 2px 0 0;min-height:1px}
+.spk{display:inline-flex;align-items:flex-end;gap:3px;height:22px;vertical-align:middle}.spk i{display:block;width:9px;background:var(--teal);border-radius:2px 2px 0 0;min-height:1px}
 .meter.wide{grid-template-columns:150px 1fr 190px}
+.meter.mid{grid-template-columns:96px 1fr 118px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
 th{position:sticky;top:0;background:var(--surface-1);text-align:left;font-size:12px;color:var(--text-secondary);cursor:pointer;user-select:none;vertical-align:bottom;white-space:normal;min-width:70px}
 th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
 th .arr{color:var(--accent)}
 tbody tr:hover{background:var(--surface-2)}
-tfoot td{position:sticky;bottom:0;background:var(--surface-2);font-weight:700;border-top:2px solid var(--text-muted);white-space:nowrap}
-tfoot td.hl{background:var(--track)}
-th.hl{color:var(--text-primary);background:var(--track)}
-td.hl{font-weight:700;font-size:14px;background:color-mix(in srgb,var(--track) 55%,transparent)}
+tfoot td{position:sticky;bottom:0;background:#eef2f6;color:var(--navy);font-weight:800;border-top:2px solid var(--navy);white-space:nowrap}
+tfoot td.hl{background:#d3efe5}
+th.hl{color:var(--navy);background:var(--hl)}
+td.hl{font-weight:800;font-size:14px;color:var(--navy);background:var(--hl)}
 tbody tr.click{cursor:pointer}
 td.desc{white-space:normal;min-width:220px;max-width:340px}
 .tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--border);border-radius:8px;background:var(--surface-1)}
@@ -85,9 +90,10 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 </head>
 <body>
 <header>
-  <h1>Ciclo 17 · Estoque e giro das ofertas</h1>
-  <div class="sub" id="meta"></div>
+  <img class="logo" alt="Gentil Negócios" src="data:image/png;base64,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">
+  <div class="ttl"><h1>Ciclo 17<span class="sep">|</span><span class="g">Estoque e giro</span></h1><div class="sub" id="meta"></div></div>
 </header>
+<div style="background:#fff;padding:0 24px 4px"><div class="gline"></div></div>
 <div class="filters">
   <label>Praça<select id="fPraca"></select></label>
   <label>Canal<select id="fCanal"></select></label>
@@ -110,14 +116,16 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <main id="main"></main>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="tip" id="tip"></div>
-<script src="dados1.js?v=202612031646"></script>
-<script src="dados2.js?v=202612031646"></script>
-<script src="dados3.js?v=202612031646"></script>
-<script src="dados4.js?v=202612031646"></script>
-<script src="dados5.js?v=202612031646"></script>
+<script src="dados1.js?v=202612041105"></script>
+<script src="dados2.js?v=202612041105"></script>
+<script src="dados3.js?v=202612041105"></script>
+<script src="dados4.js?v=202612041105"></script>
+<script src="dados5.js?v=202612041105"></script>
 <script type="module">
-const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612031646'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
-const DIAS_DEC=2.6, DIAS_LANC=10.6, DIAS_REST=22.4, GIRO_MIN=0.5; // lançamentos e kits: 23/11 a 03/12 ≈ 10,6 dias // 01 e 02/12 inteiros + 03/12 até ~16h20 ; restante até 25/12
+const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612041105'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
+const DIAS_DEC=DATA.meta.diasDec, DIAS_LANC=DATA.meta.diasLanc, DIAS_REST=DATA.meta.diasRest, GIRO_MIN=0.5;
+const DAYS=DATA.meta.dias, ND=DAYS.length, PARC=!!DATA.meta.parcial, QK=DAYS.map((d,j)=>'q'+(j+1)), FK=DAYS.map((d,j)=>'f'+(j+1)), FULL=PARC?ND-1:ND;
+const dlab=j=>DAYS[j]+(PARC&&j===ND-1?' (parcial)':'');
 const S=DATA.stores, I=DATA.items, F=DATA.facts;
 const nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -126,7 +134,7 @@ const pct=v=>isFinite(v)?nf1.format(v*100)+'%':'–';
 const num=v=>isFinite(v)?nf0.format(v):'–';
 const st={praca:'',canal:'',loja:'',cat:'',q:'',tab:'geral',sort:{},lojaGrupo:'all',rkG:'all',rkM:'fc',rkN:'50',rgC:'',rgB:'',rgG:'all',rgM:'fc',rgN:'50',rgS:false};
 const $=id=>document.getElementById(id);
-document.getElementById('meta').textContent=`Atualizado em ${DATA.meta.gerado} · Vendas: ${DATA.meta.vendas} · Estoque: ${DATA.meta.estoque} · Descontos ativos: ofertas ≥ 15% (exceção Malbec Des Col V7 9%); lançamentos todos ativos`;
+document.getElementById('meta').textContent=`Período: ${DAYS[0]} a ${DAYS[ND-1]}/2026 · atualizado em ${DATA.meta.gerado}`;
 function uniq(a){return [...new Set(a)].sort((x,y)=>x.localeCompare(y,'pt-BR'))}
 function fillSel(el,vals,label,fmt){el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${v}">${fmt?fmt(v):v}</option>`).join('')}
 fillSel($('fPraca'),uniq(S.map(s=>s[2])),'Todas');
@@ -142,12 +150,12 @@ $('fClear').onclick=()=>{st.praca=st.canal=st.loja=st.cat=st.q='';['fPraca','fCa
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.tab=b.dataset.t;render()});
 function storeOk(s){const x=S[s];return (!st.praca||x[2]===st.praca)&&(!st.canal||x[3]===st.canal)&&(st.loja===''||String(s)===st.loja)}
 function itemOk(i){const x=I[i];if(st.cat&&x[2]!==st.cat)return false;if(st.q){const t=(x[0]+' '+x[1]).toLowerCase();if(!t.includes(st.q))return false}return true}
-function blank(){return{ei:0,ea:0,qa:0,qpre:0,q1:0,q2:0,q3:0,f1:0,f2:0,f3:0,v:0,rit:0,vw:0,pot:0,rec:0,fat:0,vmd:0,proj:0,sobra:0,val:0,vald:0,lc:0,lz:0,n:0}}
-function addRow(a,r,desc){const grp=I[r[0]][3],L=grp>0,ei=r[2],ea=r[3],q1=r[4],q2=r[5],q3=r[11]||0,qa=r[9]||0,qo=r[10]||0,v=qo+qa+q1+q2+q3,vw=L?qa+q1+q2+q3:q1+q2+q3,rit=vw/(L?DIAS_LANC:DIAS_DEC),proj=Math.min(ea,rit*DIAS_REST);
-  a.rit+=rit;a.vw+=vw;a.qpre+=qo+qa;a.pot+=ea*r[8]*(1-desc);a.rec+=proj*r[8]*(1-desc);
-  a.ei+=ei;a.ea+=ea;a.qa+=qa;a.q1+=q1;a.q2+=q2;a.q3+=q3;a.f1+=r[12]||0;a.f2+=r[13]||0;a.f3+=r[14]||0;a.v+=v;a.fat+=r[6];a.vmd+=r[7];a.proj+=proj;a.sobra+=ea-proj;a.val+=ea*r[8];a.vald+=ea*r[8]*(1-desc);
+function blank(){const o={ei:0,ea:0,qa:0,qpre:0,v:0,rit:0,vw:0,pot:0,rec:0,fat:0,vmd:0,proj:0,sobra:0,val:0,vald:0,lc:0,lz:0,n:0};QK.forEach(k=>o[k]=0);FK.forEach(k=>o[k]=0);return o}
+function addRow(a,r,desc){const grp=I[r[0]][3],L=grp>0,ei=r[2],ea=r[3],qd=r[4],fd=r[10]||[],qc=qd.reduce((s,x)=>s+x,0),qa=r[8]||0,qo=r[9]||0,v=qo+qa+qc,vw=L?qa+qc:qc,rit=vw/(L?DIAS_LANC:DIAS_DEC),proj=Math.min(ea,rit*DIAS_REST);
+  a.rit+=rit;a.vw+=vw;a.qpre+=qo+qa;a.pot+=ea*r[7]*(1-desc);a.rec+=proj*r[7]*(1-desc);
+  a.ei+=ei;a.ea+=ea;a.qa+=qa;for(let j=0;j<ND;j++){a[QK[j]]+=qd[j]||0;a[FK[j]]+=fd[j]||0}a.v+=v;a.fat+=r[5];a.vmd+=r[6];a.proj+=proj;a.sobra+=ea-proj;a.val+=ea*r[7];a.vald+=ea*r[7]*(1-desc);
   if(ea>0)a.lc++; else if(ei>0||v>0)a.lz++; a.n++}
-function fin(a){a.giro=a.ei>0?a.v/a.ei:NaN;a.qc=a.q1+a.q2+a.q3;a.gproj=a.ei>0?(a.v+a.proj)/a.ei:NaN;a.dias=a.rit>0?a.ea/a.rit:Infinity;a.lift=a.vmd>0?a.rit/a.vmd-1:NaN;return a}
+function fin(a){a.giro=a.ei>0?a.v/a.ei:NaN;a.qc=QK.reduce((s,k)=>s+a[k],0);a.fc=FK.reduce((s,k)=>s+a[k],0);a.gproj=a.ei>0?(a.v+a.proj)/a.ei:NaN;a.dias=a.rit>0?a.ea/a.rit:Infinity;a.lift=a.vmd>0?a.rit/a.vmd-1:NaN;return a}
 function status(a){if(a.ea<=0&&a.v>0)return['crit','⛔','Esgotado'];if(a.vw===0&&a.ea>0)return['neu','○','Sem venda'];if(a.dias<DIAS_REST)return['crit','▲','Risco de ruptura'];if(a.gproj<GIRO_MIN)return['warn','▼','Giro baixo'];return['good','●','No ritmo']}
 function compute(g){const G=Array.isArray(g)?g:[g];const byI=new Map(),byP=new Map(),byS=new Map(),tot=blank();
   for(const r of F){const i=r[0];if(!G.includes(I[i][3])||!storeOk(r[1])||!itemOk(i))continue;const d=I[i][4];
@@ -159,11 +167,11 @@ function compute(g){const G=Array.isArray(g)?g:[g];const byI=new Map(),byP=new M
   return{byI,byP,byS,tot}}
 function kpiBlock(t,title,hint,mode){const M=mode||'of';const vl={of:'Vendido desde 01/12',la:'Vendido desde o lançamento',kit:'Vendido desde o lançamento (22/09)'}[M];
   const vd={of:brl.format(t.fat)+' faturados no ciclo',la:num(t.qpre)+' antecipado (23–30/11) + '+num(t.qc)+' no ciclo',kit:num(t.qpre)+' até 30/11 + '+num(t.qc)+' no ciclo'}[M];
-  const rl={of:'Ritmo de venda no ciclo',la:'Ritmo desde o lançamento',kit:'Ritmo dos últimos ~10 dias'}[M];
-  const rd=M==='of'?(isFinite(t.lift)?(t.lift>=0?'+':'')+pct(t.lift)+' vs. VMD histórica':''):M==='la'?'sem histórico de VMD (lançamento)':'vendas de 23/11 a 03/12';
+  const rl={of:'Ritmo de venda no ciclo',la:'Ritmo desde o lançamento',kit:'Ritmo desde 23/11'}[M];
+  const rd=M==='of'?(isFinite(t.lift)?(t.lift>=0?'+':'')+pct(t.lift)+' vs. VMD histórica':''):M==='la'?'sem histórico de VMD (lançamento)':'vendas de 23/11 a '+DAYS[ND-1];
   return `<div class="card"><h2>${title}</h2><div class="hint">${hint}</div><div class="kpis">
- <div class="kpi" style="background:var(--track)"><div class="l">${vl}</div><div class="v">${num(t.v)}</div><div class="d">${vd}</div></div>
- <div class="kpi" style="background:var(--track)"><div class="l">Estoque atual</div><div class="v">${num(t.ea)}</div><div class="d">${brl.format(t.vald)} ${M==='kit'?'a preço cheio':'c/ desconto'}</div></div>
+ <div class="kpi hl"><div class="l">${vl}</div><div class="v">${num(t.v)}</div><div class="d">${vd}</div></div>
+ <div class="kpi hl"><div class="l">Estoque atual</div><div class="v">${num(t.ea)}</div><div class="d">${brl.format(t.vald)} ${M==='kit'?'a preço cheio':'c/ desconto'}</div></div>
  <div class="kpi"><div class="l">Giro do estoque</div><div class="v">${pct(t.giro)}</div><div class="d">vendido ÷ (estoque atual + vendido)</div></div>
  <div class="kpi"><div class="l">${rl}</div><div class="v">${num(t.rit)}<span style="font-size:13px"> un/dia</span></div><div class="d">${rd}</div></div>
  <div class="kpi"><div class="l">Dias de estoque no ritmo</div><div class="v">${isFinite(t.dias)?num(t.dias):'–'}</div><div class="d">faltam ${nf1.format(DIAS_REST)} dias até 25/12</div></div>
@@ -176,23 +184,23 @@ function topList(byI,fn,cmp,n,cols){const r=[...byI.entries()].filter(([i,a])=>f
   return `<table><thead><tr><th>Item</th>${cols.map(c=>`<th class="num">${c[0]}</th>`).join('')}</tr></thead><tbody>${r.map(([i,a])=>`<tr class="click" data-i="${i}"><td class="desc">${I[i][1]} <span class="pill">${I[i][0]}</span></td>${cols.map(c=>`<td class="num">${c[1](a)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function geral(){const o=compute(0),l=compute(1),k=compute(2);
   let h=`<div class="grid2">${kpiBlock(o.tot,'Ofertas regulares','Itens regulares com desconto ativo ≥ 15% (e Malbec 9%)')}${kpiBlock(l.tot,'Lançamentos','18 SKUs, todos com desconto ativo · venda antecipada de 23 a 30/11 + ciclo','la')}</div>
-  <div class="grid2" style="margin-top:16px">${kpiBlock(k.tot,'Kits de Natal','47 kits de Natal do ciclo 17 · vendas desde 22/09 · sem desconto ativo','kit')}<div class="card"><h2>Giro por praça · Kits</h2><div class="hint">vendido desde 22/09 ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, azul = parte já vendida</div>${meters(k.byP,'giro',pct)}</div></div>`;
-  h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Giro por praça · Ofertas regulares</h2><div class="hint">vendido ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, azul = parte já vendida</div>${meters(o.byP,'giro',pct)}</div>
-  <div class="card"><h2>Giro por praça · Lançamentos</h2><div class="hint">vendido desde o lançamento ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, azul = parte já vendida</div>${meters(l.byP,'giro',pct)}</div></div>`;
+  <div class="grid2" style="margin-top:16px">${kpiBlock(k.tot,'Kits de Natal','47 kits de Natal do ciclo 17 · vendas desde 22/09 · sem desconto ativo','kit')}<div class="card"><h2>Giro por praça · Kits</h2><div class="hint">vendido desde 22/09 ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, parte colorida = já vendida</div>${meters(k.byP,'giro',pct)}</div></div>`;
+  h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Giro por praça · Ofertas regulares</h2><div class="hint">vendido ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, parte colorida = já vendida</div>${meters(o.byP,'giro',pct)}</div>
+  <div class="card"><h2>Giro por praça · Lançamentos</h2><div class="hint">vendido desde o lançamento ÷ (estoque atual + vendido) · barra cinza = 100% do estoque, parte colorida = já vendida</div>${meters(l.byP,'giro',pct)}</div></div>`;
   const cols=[['Vendido',a=>num(a.v)],['Giro',a=>pct(a.giro)],['Estoque',a=>num(a.ea)]];
   h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Ofertas que mais venderam</h2>${topList(o.byI,a=>a.v>0,(x,y)=>y.v-x.v,10,cols)}</div>
   <div class="card"><h2>Ofertas com mais estoque sem giro</h2><div class="hint">Maior sobra projetada para 25/12</div>${topList(o.byI,a=>a.ea>0,(x,y)=>y.sobra-x.sobra,10,[['Sobra proj.',a=>num(a.sobra)],['Vendido',a=>num(a.v)],['Giro',a=>pct(a.giro)]])}</div></div>`;
   h+=`<div class="grid2" style="margin-top:16px"><div class="card"><h2>Lançamentos que mais venderam</h2>${topList(l.byI,a=>a.v>0,(x,y)=>y.v-x.v,10,cols)}</div>
   <div class="card"><h2>Ofertas em risco de ruptura</h2><div class="hint">Estoque acaba antes de 25/12 no ritmo atual</div>${topList(o.byI,a=>a.ea>0&&a.dias<DIAS_REST,(x,y)=>x.dias-y.dias,10,[['Dias de estoque',a=>num(a.dias)],['Ritmo/dia',a=>nf1.format(a.rit)],['Estoque',a=>num(a.ea)]])}</div></div>`;
   return h}
-const ICOLS=[['st','Situação','txt'],['cod','Código','num'],['desc','Descrição','desc'],['cat','Categoria','txt'],['d','Desconto ativo','pct'],['v','Vendido total','n','hl'],['ea','Estoque atual','n','hl'],['q1','Vendido 01/12','n'],['q2','Vendido 02/12','n'],['q3','Vendido 03/12 (parcial)','n'],['giro','Giro','pct'],['gproj','Giro projetado até 25/12','pct'],['lc','Lojas com estoque','n'],['lz','Lojas zeradas','n'],['rit','Ritmo (un/dia)','n1'],['vmd','VMD histórica','n1'],['lift','Ritmo vs VMD','pctS'],['dias','Dias de estoque','n'],['sobra','Sobra proj. 25/12','n'],['fat','Faturamento (R$)','brl'],['vald','Estoque c/ desconto (R$)','brl'],['camp','Campanha do desconto','txt']];
+const ICOLS=[['st','Situação','txt'],['cod','Código','num'],['desc','Descrição','desc'],['cat','Categoria','txt'],['d','Desconto ativo','pct'],['v','Vendido total','n','hl'],['ea','Estoque atual','n','hl'],...QK.map((k,j)=>[k,'Vendido '+dlab(j),'n']),['giro','Giro','pct'],['gproj','Giro projetado até 25/12','pct'],['lc','Lojas com estoque','n'],['lz','Lojas zeradas','n'],['rit','Ritmo (un/dia)','n1'],['vmd','VMD histórica','n1'],['lift','Ritmo vs VMD','pctS'],['dias','Dias de estoque','n'],['sobra','Sobra proj. 25/12','n'],['fat','Faturamento (R$)','brl'],['vald','Estoque c/ desconto (R$)','brl'],['camp','Campanha do desconto','txt']];
 function fmtv(t,v){if(t==='spark')return v;if(t==='mov')return v==null?'':v>0?`<span class="st good">▲ ${v}</span>`:v<0?`<span class="st crit">▼ ${-v}</span>`:'<span class="st neu">=</span>';if(t==='rank')return `<b>${v}º</b>`;if(t==='n')return num(v);if(t==='n1')return isFinite(v)?nf1.format(v):'–';if(t==='pct')return pct(v);if(t==='pctS')return isFinite(v)?(v>=0?'+':'')+pct(v):'–';if(t==='brl')return brl.format(v);return v??''}
-const KCOLS_I=ICOLS.filter(c=>!['vmd','lift','d','camp'].includes(c[0])).map(c=>c[0]==='giro'?['giro','Giro desde 22/09','pct']:c[0]==='rit'?['rit','Ritmo últimos ~10 dias (un/dia)','n1']:c[0]==='vald'?['vald','Estoque a preço cheio (R$)','brl']:c).flatMap(c=>c[0]==='q1'?[['qpre','Vendido 22/09–30/11','n'],c]:[c]);
+const KCOLS_I=ICOLS.filter(c=>!['vmd','lift','d','camp'].includes(c[0])).map(c=>c[0]==='giro'?['giro','Giro desde 22/09','pct']:c[0]==='rit'?['rit','Ritmo desde 23/11 (un/dia)','n1']:c[0]==='vald'?['vald','Estoque a preço cheio (R$)','brl']:c).flatMap(c=>c[0]==='q1'?[['qpre','Vendido 22/09–30/11','n'],c]:[c]);
 const LCOLS_I=ICOLS.filter(c=>!['vmd','lift'].includes(c[0])).map(c=>c[0]==='giro'?['giro','Giro desde o lançamento','pct']:c[0]==='rit'?['rit','Ritmo desde o lançamento (un/dia)','n1']:c).flatMap(c=>c[0]==='q1'?[['qpre','Vendido antecipado 23–30/11','n'],c]:[c]);
 function itemRows(g){const {byI,tot}=compute(g);return{tot,rows:[...byI.entries()].map(([i,a])=>{const s=status(a);return Object.assign({},a,{i,cod:I[i][0],desc:I[i][1],cat:I[i][2],d:I[i][4],camp:I[i][5]||'sem desconto ativo (≥15%)',st:s,stx:s[2]})})}}
 function sortRows(rows,key,cols){const s=st.sort[key]||{k:'v',dir:-1};const c=cols.find(c=>c[0]===s.k);
   rows.sort((a,b)=>{let x=s.k==='st'?a.stx:a[s.k],y=s.k==='st'?b.stx:b[s.k];if(typeof x==='string')return s.dir*x.localeCompare(y,'pt-BR');x=isFinite(x)?x:(s.dir>0?1e15:-1e15);y=isFinite(y)?y:(s.dir>0?1e15:-1e15);return s.dir*(x-y)});return s}
-function totals(rows,blank){const t={};const SUMK=['qc','fc','f1','f2','f3','shq','shf','ke','kv','kp','kr','te','qpre','ei','ea','qa','q1','q2','q3','v','rit','vw','pot','rec','vmd','proj','sobra','val','vald','fat','lc','lz','oe','ov','op','or','le','lv','lp','lr','tp','tr','sf'];
+function totals(rows,blank){const t={};const SUMK=[...QK,...FK,'qc','fc','shq','shf','ke','kv','kp','kr','te','qpre','ei','ea','qa','v','rit','vw','pot','rec','vmd','proj','sobra','val','vald','fat','lc','lz','oe','ov','op','or','le','lv','lp','lr','tp','tr','sf'];
   SUMK.forEach(k=>{if(rows.length&&(k in rows[0]))t[k]=rows.reduce((s,r)=>s+(isFinite(r[k])?r[k]:0),0)});
   t.giro=t.ei>0?t.v/t.ei:NaN;t.gproj=t.ei>0?(t.v+t.proj)/t.ei:NaN;t.dias=t.rit>0?t.ea/t.rit:NaN;t.lift=t.vmd>0?t.rit/t.vmd-1:NaN;
   t.real=t.tp>0?t.tr/t.tp:NaN;t.sh=t.tp>0?1:NaN;t.part=t.sf>0?t.fat/t.sf:NaN;t.d=t.val>0?1-t.vald/t.val:NaN;(blank||[]).forEach(k=>delete t[k]);return t}
@@ -200,9 +208,9 @@ function table(rows,cols,key,clickAttr,blank){const s=sortRows(rows,key,cols);co
   return `<div class="tablewrap"><table data-key="${key}"><thead><tr>${cols.map(c=>`<th data-k="${c[0]}" class="${['txt','desc'].includes(c[2])?'':'num'} ${c[3]==='hl'?'hl':''}">${c[1]} ${s.k===c[0]?`<span class="arr">${s.dir>0?'▲':'▼'}</span>`:''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr ${clickAttr?clickAttr(r):''}>${cols.map(c=>{if(c[0]==='st'){const x=r.st;return `<td><span class="st ${x[0]}">${x[1]} ${x[2]}</span></td>`}return `<td class="${c[2]==='desc'?'desc':(c[2]==='txt'?'':'num')} ${c[3]==='hl'?'hl':''}">${fmtv(c[2],r[c[0]])}</td>`}).join('')}</tr>`).join('')}</tbody><tfoot><tr>${cols.map((c,j)=>j===0?`<td>Total · ${num(rows.length)}</td>`:`<td class="${['txt','desc'].includes(c[2])?'':'num'} ${c[3]==='hl'?'hl':''}">${(c[0] in tt)&&!['txt','desc'].includes(c[2])?fmtv(c[2],tt[c[0]]):''}</td>`).join('')}</tr></tfoot></table></div>`}
 let LAST={};
 function itensTab(g){const {tot,rows}=itemRows(g);const cols=[ICOLS,LCOLS_I,KCOLS_I][g];LAST={rows,cols,name:['ofertas_regulares','lancamentos','kits'][g],key:'it'+g};
-  const hint=g===2?'Os 47 kits de Natal do ciclo 17 (estoque do saldo de 03/12). Giro conta desde o início das vendas (22/09); ritmo usa as vendas de 23/11 a 03/12. Kits não têm desconto ativo, por isso o valor é a preço cheio.':g?'Os 18 lançamentos do ciclo 17. Giro e ritmo contam desde o lançamento, incluindo a venda antecipada de 23 a 30/11. Todos os lançamentos estão com desconto ativo (a regra dos 15% não vale para eles).':'Itens regulares com desconto ativo ≥ 15% (e o Malbec Des Col V7 com 9%). Clique num item para ver por praça e loja.';
+  const hint=g===2?'Os 47 kits de Natal do ciclo 17 (estoque do saldo mais recente). Giro conta desde o início das vendas (22/09); ritmo usa as vendas desde 23/11. Kits não têm desconto ativo, por isso o valor é a preço cheio.':g?'Os 18 lançamentos do ciclo 17. Giro e ritmo contam desde o lançamento, incluindo a venda antecipada de 23 a 30/11. Todos os lançamentos estão com desconto ativo (a regra dos 15% não vale para eles).':'Itens regulares com desconto ativo ≥ 15% (e o Malbec Des Col V7 com 9%). Clique num item para ver por praça e loja.';
   return `<div class="card" style="margin-bottom:16px"><h2>${['Ofertas regulares · giro desde 01/12','Lançamentos · giro desde o lançamento (23/11)','Kits de Natal · giro desde 22/09'][g]}</h2><div class="hint">${hint}</div><div class="kpis" style="grid-template-columns:repeat(6,1fr)">
-  <div class="kpi" style="background:var(--track)"><div class="l">Vendido total</div><div class="v">${num(tot.v)}</div></div><div class="kpi" style="background:var(--track)"><div class="l">Estoque atual</div><div class="v">${num(tot.ea)}</div></div>
+  <div class="kpi hl"><div class="l">Vendido total</div><div class="v">${num(tot.v)}</div></div><div class="kpi hl"><div class="l">Estoque atual</div><div class="v">${num(tot.ea)}</div></div>
   <div class="kpi"><div class="l">Itens</div><div class="v">${num(tot.itens)}</div></div><div class="kpi"><div class="l">Giro</div><div class="v">${pct(tot.giro)}</div></div>
   <div class="kpi"><div class="l">Risco de ruptura</div><div class="v">${num(tot.risco)}</div></div><div class="kpi"><div class="l">Sem venda</div><div class="v">${num(tot.semv)}</div></div></div></div>
   <div class="toolbar"><span class="count">${rows.length} itens · clique no cabeçalho para ordenar · clique na linha para detalhar</span><button id="csv">Baixar CSV</button></div>${table(rows,cols,'it'+g,r=>`class="click" data-i="${r.i}"`,['lc','lz'])}`}
@@ -221,9 +229,8 @@ function potTab(){const G=[compute(0),compute(1),compute(2)];const ps=uniq(G.fla
    ['tp','Total · potencial (R$)','brl','hl'],['te','Total · estoque (un)','n'],['sh','% do potencial total','pct'],['tr','Total · receita projetada até 25/12 (R$)','brl','hl'],['real','% do potencial que deve virar venda','pct']];
   if(!st.sort.pot)st.sort.pot={k:'tp',dir:-1};
   LAST={rows,cols:PC,name:'potencial_por_praca',key:'pot'};
-  const mt=(k)=>{const rr=rows.map(r=>[r.praca,r[k]]).sort((a,b)=>b[1]-a[1]),mx=Math.max(...rr.map(r=>r[1]),1);return rr.map(([p,v])=>`<div class="meter wide" data-tip="${p}: ${brl.format(v)}"><div>${p}</div><div class="bar"><span style="width:${v/mx*100}%"></span></div><div class="fig">${brl.format(v)}</div></div>`).join('')};
+  const mt=(k)=>{const rr=rows.map(r=>[r.praca,r[k]]).sort((a,b)=>b[1]-a[1]),mx=Math.max(...rr.map(r=>r[1]),1);return rr.map(([p,v])=>`<div class="meter mid" data-tip="${p}: ${brl.format(v)}"><div>${p}</div><div class="bar"><span style="width:${v/mx*100}%"></span></div><div class="fig">${brl.format(v)}</div></div>`).join('')};
   const TP=tt('tp'),TR=tt('tr'),OP=tt('op'),LP=tt('lp'),KP=tt('kp');
-  const big=(l,v,d,hl)=>`<div class="kpi" ${hl?'style="background:var(--track)"':''}><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   const sh=v=>(TP>0?pct(v/TP):'–')+' do potencial';
   const cards=`<div class="card" style="margin-bottom:16px"><h2>Potencial de receita disponível</h2><div class="hint">Soma do estoque atual a preço com desconto ativo (kits a preço cheio), nas praças e filtros selecionados</div><div class="kpis" style="grid-template-columns:repeat(4,1fr)">
    ${big('Potencial total',brl.format(TP),num(tt('te'))+' un em estoque',true)}${big('Ofertas regulares',brl.format(OP),sh(OP)+' · '+num(tt('oe'))+' un',true)}${big('Lançamentos',brl.format(LP),sh(LP)+' · '+num(tt('le'))+' un',true)}${big('Kits de Natal',brl.format(KP),sh(KP)+' · '+num(tt('ke'))+' un',true)}
@@ -233,66 +240,62 @@ function potTab(){const G=[compute(0),compute(1),compute(2)];const ps=uniq(G.fla
   <div class="card"><h2>Kits de Natal</h2><div class="hint">Potencial por praça · total <b>${brl.format(KP)}</b></div>${mt('kp')}</div></div>
   <div class="toolbar" style="margin-top:16px"><span class="count">Potencial = estoque atual × preço × (1 − desconto ativo). Receita projetada = o que deve vender até 25/12 no ritmo atual. Os filtros também valem aqui.</span><button id="csv">Baixar CSV</button></div>
   ${table(rows,PC,'pot')}`}
-function rkTab(){const G=st.rkG==='all'?[0,1,2]:[+st.rkG];const {byI,tot}=compute(G);const M=st.rkM;const D=['1','2','3'];
-  const mk=a=>({q:[a.q1,a.q2,a.q3],f:[a.f1,a.f2,a.f3]});
-  let rows=[...byI.entries()].map(([i,a])=>{const qc=a.q1+a.q2+a.q3,fc=a.f1+a.f2+a.f3;return{i,cod:I[i][0],desc:I[i][1],cat:I[i][2],grp:['Oferta regular','Lançamento','Kit'][I[i][3]],d:I[i][4],q1:a.q1,q2:a.q2,q3:a.q3,qc,f1:a.f1,f2:a.f2,f3:a.f3,fc,pm:qc>0?fc/qc:NaN,ea:a.ea,giro:a.giro}}).filter(r=>r.qc>0||r.fc>0);
-  const met=M==='fc'?['f1','f2','f3','fc']:['q1','q2','q3','qc'];
-  const rankBy=k=>{const s=[...rows].sort((a,b)=>b[k]-a[k]);s.forEach((r,j)=>r['r_'+k]=r[k]>0?j+1:null)};met.forEach(rankBy);
-  rows.forEach(r=>{r.rank=r['r_'+met[3]];r.mov=(r['r_'+met[1]]&&r['r_'+met[2]])?r['r_'+met[1]]-r['r_'+met[2]]:null;
-    const vals=met.slice(0,3).map(k=>r[k]),mx=Math.max(...vals,1e-9);r.spk=`<span class="spk" title="01/12: ${M==='fc'?brl.format(vals[0]):num(vals[0])} · 02/12: ${M==='fc'?brl.format(vals[1]):num(vals[1])} · 03/12: ${M==='fc'?brl.format(vals[2]):num(vals[2])}">${vals.map(v=>`<i style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</span>`});
+function rankPrep(rows,M){const met=M==='fc'?[...FK,'fc']:[...QK,'qc'];const tk=met[ND];
+  met.forEach(k=>{[...rows].sort((a,b)=>b[k]-a[k]).forEach((r,j)=>r['r_'+k]=r[k]>0?j+1:null)});
+  const ka=met[FULL-2],kb=met[FULL-1];
+  rows.forEach(r=>{r.rank=r['r_'+tk];r.mov=(FULL>=2&&r['r_'+ka]&&r['r_'+kb])?r['r_'+ka]-r['r_'+kb]:null;
+    const vals=met.slice(0,ND).map(k=>r[k]),mx=Math.max(...vals,1e-9);
+    r.spk=`<span class="spk" title="${vals.map((v,j)=>dlab(j)+': '+(M==='fc'?brl.format(v):num(v))).join(' · ')}">${vals.map(v=>`<i style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</span>`});
   const TQ=rows.reduce((s,r)=>s+r.qc,0),TF=rows.reduce((s,r)=>s+r.fc,0);rows.forEach(r=>{r.shq=TQ>0?r.qc/TQ:NaN;r.shf=TF>0?r.fc/TF:NaN});
-  if(!st.sort.rk)st.sort.rk={k:met[3],dir:-1};
+  return{met,tk,TQ,TF,movLab:FULL>=2?`Variação ${DAYS[FULL-2]}→${DAYS[FULL-1]}`:'Variação'}}
+function dayCols(){return [...QK.map((k,j)=>[k,'Un. '+dlab(j),'n']),...FK.map((k,j)=>[k,'Receita '+dlab(j)+' (R$)','brl'])]}
+function dayCards(rows,M,big){const fm=v=>M==='fc'?brl.format(v):num(v);return DAYS.map((d,j)=>{const k=M==='fc'?FK[j]:QK[j];return big(d,fm(rows.reduce((s,r)=>s+r[k],0)),PARC&&j===ND-1?'parcial':'dia inteiro')}).join('')}
+const sel=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`).join('')}</select>`;
+const big=(l,v,d,hl)=>`<div class="kpi ${hl?'hl':''}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||''}</div></div>`;
+function rkTab(){const G=st.rkG==='all'?[0,1,2]:[+st.rkG];const {byI}=compute(G);const M=st.rkM;
+  let rows=[...byI.entries()].map(([i,a])=>Object.assign({i,cod:I[i][0],desc:I[i][1],cat:I[i][2],grp:['Oferta regular','Lançamento','Kit'][I[i][3]],d:I[i][4],ea:a.ea,giro:a.giro,qc:a.qc,fc:a.fc,pm:a.qc>0?a.fc/a.qc:NaN},Object.fromEntries([...QK,...FK].map(k=>[k,a[k]])))).filter(r=>r.qc>0||r.fc>0);
+  const P=rankPrep(rows,M);
+  if(!st.sort.rk)st.sort.rk={k:P.tk,dir:-1};
   sortRows(rows,'rk',[]);const N=st.rkN==='all'?rows.length:+st.rkN;const shown=rows.slice(0,N);
-  const top10=[...rows].sort((a,b)=>b[met[3]]-a[met[3]]).slice(0,10).reduce((s,r)=>s+r[met[3]],0),T=M==='fc'?TF:TQ;
-  const day=k=>rows.reduce((s,r)=>s+r[k],0);
-  const big=(l,v,d,hl)=>`<div class="kpi" ${hl?'style="background:var(--track)"':''}><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
-  const RC=[['rank','Posição','rank'],['mov','Variação 02→03/12','mov'],['cod','Código','num'],['desc','Descrição','desc'],['grp','Grupo','txt'],['cat','Categoria','txt'],
+  const T=M==='fc'?P.TF:P.TQ,top10=[...rows].sort((a,b)=>b[P.tk]-a[P.tk]).slice(0,10).reduce((s,r)=>s+r[P.tk],0);
+  const RC=[['rank','Posição','rank'],['mov',P.movLab,'mov'],['cod','Código','num'],['desc','Descrição','desc'],['grp','Grupo','txt'],['cat','Categoria','txt'],
     ['qc','Unidades no ciclo','n',M==='qc'?'hl':''],['fc','Receita no ciclo (R$)','brl',M==='fc'?'hl':''],[M==='fc'?'shf':'shq',M==='fc'?'% da receita':'% das unidades','pct'],['spk','Evolução por dia','spark'],
-    ['q1','Un. 01/12','n'],['q2','Un. 02/12','n'],['q3','Un. 03/12 (parcial)','n'],['f1','Receita 01/12 (R$)','brl'],['f2','Receita 02/12 (R$)','brl'],['f3','Receita 03/12 parcial (R$)','brl'],
-    ['pm','Preço médio (R$)','brl'],['ea','Estoque atual','n'],['giro','Giro','pct']];
-  LAST={rows:shown,cols:RC.filter(c=>c[0]!=='spk'),name:'mais_vendidos',key:'rk'};
-  const sel=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`).join('')}</select>`;
-  return `<div class="card" style="margin-bottom:16px"><h2>Ranking dos mais vendidos desde 01/12</h2><div class="hint">Venda no ciclo (01/12 até hoje), por item. Lançamentos e kits contam só a venda a partir de 01/12. Os filtros do topo também valem aqui.</div>
-  <div class="kpis" style="grid-template-columns:repeat(6,1fr)">${big('Receita no ciclo',brl.format(TF),'itens deste ranking',true)}${big('Unidades no ciclo',num(TQ),num(rows.length)+' itens com venda',true)}
-  ${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}${big('01/12',M==='fc'?brl.format(day('f1')):num(day('q1')),'dia inteiro')}${big('02/12',M==='fc'?brl.format(day('f2')):num(day('q2')),'dia inteiro')}${big('03/12',M==='fc'?brl.format(day('f3')):num(day('q3')),'parcial')}</div></div>
-  <div class="toolbar"><span class="count">Grupo ${sel('rkG',st.rkG,[['all','Todos'],['0','Ofertas regulares'],['1','Lançamentos'],['2','Kits']])} &nbsp; Ranking por ${sel('rkM',st.rkM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rkN',st.rkN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['all','Todos']])} &nbsp; · "Variação" = quantas posições o item subiu ▲ ou caiu ▼ de 02/12 para 03/12</span><button id="csv">Baixar CSV</button></div>
+    ...dayCols(),['pm','Preço médio (R$)','brl'],['ea','Estoque atual','n'],['giro','Giro','pct']];
+  LAST={rows:shown,cols:RC.filter(c=>c[0]!=='spk'),name:'mais_vendidos_campanhas',key:'rk'};
+  return `<div class="card" style="margin-bottom:16px"><h2>Ranking dos mais vendidos desde 01/12 · campanhas do ciclo</h2><div class="hint">Ofertas regulares, lançamentos e kits. Lançamentos e kits contam só a venda a partir de 01/12. Os filtros do topo também valem aqui.</div>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(172px,1fr))">${big('Receita no ciclo',brl.format(P.TF),'itens deste ranking',true)}${big('Unidades no ciclo',num(P.TQ),num(rows.length)+' itens com venda',true)}
+  ${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}${dayCards(rows,M,big)}</div></div>
+  <div class="toolbar"><span class="count">Grupo ${sel('rkG',st.rkG,[['all','Todos'],['0','Ofertas regulares'],['1','Lançamentos'],['2','Kits']])} &nbsp; Ranking por ${sel('rkM',st.rkM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rkN',st.rkN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['all','Todos']])} &nbsp; · "${P.movLab}" = posições que o item subiu ▲ ou caiu ▼ entre os dois últimos dias completos</span><button id="csv">Baixar CSV</button></div>
   ${table(shown,RC,'rk',r=>`class="click" data-i="${r.i}"`,['rank','mov','pm','ea','giro'])}`}
 const GS=DATA.gskus||[],GA=DATA.gabc||[];const GN=['Oferta regular (ciclo 17)','Lançamento','Kit de Natal','Ciclo 17 sem desconto ativo','Fora do ciclo 17'];
 const SUPORTE=new Set(['Suporte À Venda','Embalagens']);
 function rgTab(){const M=st.rgM;const q=st.q;const agg=new Map();
   for(const r of GA){if(!storeOk(r[1]))continue;const k=GS[r[0]];if(!st.rgS&&SUPORTE.has(k[2]))continue;if(st.rgC&&k[2]!==st.rgC)continue;if(st.rgB&&k[4]!==st.rgB)continue;if(st.rgG!=='all'&&String(k[6])!==st.rgG)continue;
-    if(q&&!(k[0]+' '+k[1]).toLowerCase().includes(q))continue;let a=agg.get(r[0]);if(!a){a={q1:0,q2:0,q3:0,f1:0,f2:0,f3:0,lj:0};agg.set(r[0],a)}
-    a.q1+=r[2];a.q2+=r[3];a.q3+=r[4];a.f1+=r[5];a.f2+=r[6];a.f3+=r[7];a.lj++}
-  let rows=[...agg.entries()].map(([j,a])=>{const k=GS[j],qc=a.q1+a.q2+a.q3,fc=a.f1+a.f2+a.f3;return Object.assign({cod:k[0],desc:k[1],cat:k[2],sub:k[3],marca:k[4],forn:k[5],grp:GN[k[6]],gi:k[6],qc,fc,pm:qc>0?fc/qc:NaN},a)}).filter(r=>r.qc>0||r.fc>0);
-  const met=M==='fc'?['f1','f2','f3','fc']:['q1','q2','q3','qc'];
-  met.forEach(k=>{[...rows].sort((a,b)=>b[k]-a[k]).forEach((r,j)=>r['r_'+k]=r[k]>0?j+1:null)});
-  rows.forEach(r=>{r.rank=r['r_'+met[3]];r.mov=(r['r_'+met[1]]&&r['r_'+met[2]])?r['r_'+met[1]]-r['r_'+met[2]]:null;
-    const vals=met.slice(0,3).map(k=>r[k]),mx=Math.max(...vals,1e-9);r.spk=`<span class="spk" title="01/12: ${M==='fc'?brl.format(vals[0]):num(vals[0])} · 02/12: ${M==='fc'?brl.format(vals[1]):num(vals[1])} · 03/12: ${M==='fc'?brl.format(vals[2]):num(vals[2])}">${vals.map(v=>`<i style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</span>`});
-  const TQ=rows.reduce((s,r)=>s+r.qc,0),TF=rows.reduce((s,r)=>s+r.fc,0);rows.forEach(r=>{r.shq=TQ>0?r.qc/TQ:NaN;r.shf=TF>0?r.fc/TF:NaN});
-  if(!st.sort.rg)st.sort.rg={k:met[3],dir:-1};sortRows(rows,'rg',[]);const N=st.rgN==='all'?rows.length:+st.rgN;const shown=rows.slice(0,N);
-  const T=M==='fc'?TF:TQ,top10=[...rows].sort((a,b)=>b[met[3]]-a[met[3]]).slice(0,10).reduce((s,r)=>s+r[met[3]],0);
-  const camp=rows.filter(r=>r.gi<=2).reduce((s,r)=>s+r[met[3]],0);const day=k=>rows.reduce((s,r)=>s+r[k],0);const fm=v=>M==='fc'?brl.format(v):num(v);
-  const byCat=new Map();rows.forEach(r=>byCat.set(r.cat,(byCat.get(r.cat)||0)+r[met[3]]));const cats=[...byCat.entries()].sort((a,b)=>b[1]-a[1]);const cmx=cats.length?cats[0][1]:1;
-  const big=(l,v,d,hl)=>`<div class="kpi" ${hl?'style="background:var(--track)"':''}><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
-  const RC=[['rank','Posição','rank'],['mov','Variação 02→03/12','mov'],['cod','Código','num'],['desc','Descrição','desc'],['marca','Marca','txt'],['cat','Categoria','txt'],['sub','Subcategoria','txt'],['grp','Situação no ciclo 17','txt'],
+    if(q&&!(k[0]+' '+k[1]).toLowerCase().includes(q))continue;let a=agg.get(r[0]);if(!a){a={lj:0};QK.forEach(x=>a[x]=0);FK.forEach(x=>a[x]=0);agg.set(r[0],a)}
+    for(let j=0;j<ND;j++){a[QK[j]]+=r[2][j]||0;a[FK[j]]+=r[3][j]||0}a.lj++}
+  let rows=[...agg.entries()].map(([j,a])=>{const k=GS[j],qc=QK.reduce((s,x)=>s+a[x],0),fc=FK.reduce((s,x)=>s+a[x],0);return Object.assign({cod:k[0],desc:k[1],cat:k[2],sub:k[3],marca:k[4],forn:k[5],grp:GN[k[6]],gi:k[6],qc,fc,pm:qc>0?fc/qc:NaN},a)}).filter(r=>r.qc>0||r.fc>0);
+  const P=rankPrep(rows,M);
+  if(!st.sort.rg)st.sort.rg={k:P.tk,dir:-1};sortRows(rows,'rg',[]);const N=st.rgN==='all'?rows.length:+st.rgN;const shown=rows.slice(0,N);
+  const T=M==='fc'?P.TF:P.TQ,top10=[...rows].sort((a,b)=>b[P.tk]-a[P.tk]).slice(0,10).reduce((s,r)=>s+r[P.tk],0);
+  const camp=rows.filter(r=>r.gi<=2).reduce((s,r)=>s+r[P.tk],0);const fm=v=>M==='fc'?brl.format(v):num(v);
+  const byCat=new Map();rows.forEach(r=>byCat.set(r.cat,(byCat.get(r.cat)||0)+r[P.tk]));const cats=[...byCat.entries()].sort((a,b)=>b[1]-a[1]);const cmx=cats.length?cats[0][1]:1;
+  const RC=[['rank','Posição','rank'],['mov',P.movLab,'mov'],['cod','Código','num'],['desc','Descrição','desc'],['marca','Marca','txt'],['cat','Categoria','txt'],['sub','Subcategoria','txt'],['grp','Situação no ciclo 17','txt'],
     ['qc','Unidades desde 01/12','n',M==='qc'?'hl':''],['fc','Receita desde 01/12 (R$)','brl',M==='fc'?'hl':''],[M==='fc'?'shf':'shq',M==='fc'?'% da receita':'% das unidades','pct'],['spk','Evolução por dia','spark'],
-    ['q1','Un. 01/12','n'],['q2','Un. 02/12','n'],['q3','Un. 03/12 (parcial)','n'],['f1','Receita 01/12 (R$)','brl'],['f2','Receita 02/12 (R$)','brl'],['f3','Receita 03/12 parcial (R$)','brl'],['pm','Preço médio (R$)','brl'],['lj','Lojas com venda','n']];
+    ...dayCols(),['pm','Preço médio (R$)','brl'],['lj','Lojas com venda','n']];
   LAST={rows:shown,cols:RC.filter(c=>c[0]!=='spk'),name:'ranking_geral',key:'rg'};
-  const sel=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`).join('')}</select>`;
   const allC=uniq(GS.map(k=>k[2])),allB=uniq(GS.map(k=>k[4]).filter(Boolean));
   return `<div class="card" style="margin-bottom:16px"><h2>Ranking geral de vendas desde 01/12 · todos os itens</h2><div class="hint">Tudo o que foi vendido nas lojas da dCentros (relatório ABC), não só as campanhas do ciclo 17. Categoria, subcategoria e marca vêm da dSKU. Os filtros de praça, canal, loja e busca do topo valem aqui; use os seletores abaixo para categoria e marca.</div>
-  <div class="kpis" style="grid-template-columns:repeat(6,1fr)">${big('Receita desde 01/12',brl.format(TF),num(rows.length)+' itens com venda',true)}${big('Unidades desde 01/12',num(TQ),'',true)}
-  ${big('Itens em campanha do ciclo',T>0?pct(camp/T):'–',(M==='fc'?'da receita':'das unidades')+' (ofertas, lançamentos e kits)')}${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}
-  ${big('01/12 · 02/12',fm(day(met[0]))+' · '+fm(day(met[1])),'dias inteiros')}${big('03/12',fm(day(met[2])),'parcial')}</div>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(172px,1fr))">${big('Receita desde 01/12',brl.format(P.TF),num(rows.length)+' itens com venda',true)}${big('Unidades desde 01/12',num(P.TQ),'',true)}
+  ${big('Itens em campanha do ciclo',T>0?pct(camp/T):'–',(M==='fc'?'da receita':'das unidades')+' (ofertas, lançamentos e kits)')}${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}${dayCards(rows,M,big)}</div>
   <h3>${M==='fc'?'Receita':'Unidades'} por categoria</h3>${cats.slice(0,12).map(([c,v])=>`<div class="meter wide" data-tip="${c}: ${fm(v)} · ${T>0?pct(v/T):''}"><div>${c}</div><div class="bar"><span style="width:${v/cmx*100}%"></span></div><div class="fig">${fm(v)} · ${T>0?pct(v/T):''}</div></div>`).join('')}</div>
   <div class="toolbar"><span class="count">Categoria ${sel('rgC',st.rgC,[['','Todas'],...allC.map(c=>[c,c])])} &nbsp; Marca ${sel('rgB',st.rgB,[['','Todas'],...allB.map(c=>[c,c])])} &nbsp; Situação ${sel('rgG',st.rgG,[['all','Todas'],...GN.map((g,j)=>[String(j),g])])} &nbsp; Ranking por ${sel('rgM',st.rgM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rgN',st.rgN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['500','Top 500'],['all','Todos']])} &nbsp; <label><input type="checkbox" id="rgS" ${st.rgS?'checked':''}> incluir suporte à venda e embalagens (sacolas, catálogos, flaconetes, sachês, amostras)</label></span><button id="csv">Baixar CSV</button></div>
   ${table(shown,RC,'rg',null,['rank','mov','pm','lj'])}`}
 function ajuda(){return `<div class="card note"><h2>Como ler</h2><ul>
 <li><b>Ofertas regulares</b>: itens do ciclo 17 (fora os lançamentos) com desconto ativo. Ficaram ativos só os descontos de <b>15% ou mais</b>, mais o <b>Malbec Des Col V7 (9%)</b>. Mecânicas condicionadas (combo, compre e leve, compre 2+, progressiva, flash promo), boleto turbinado, live/in company e ações só de revendedor não contam como desconto ativo.</li>
-<li><b>Kits de Natal</b>: os 47 kits do ciclo 17, com estoque do saldo de 03/12 e vendas desde 22/09 (início das vendas). Giro = vendido desde 22/09 ÷ (estoque atual + vendido); ritmo = vendas de 23/11 a 03/12 ÷ ${nf1.format(DIAS_LANC)} dias. Kits não têm desconto ativo, então o potencial é a preço cheio. Os 11 kits Eudora vêm com preço zerado no saldo; para eles usei o preço médio de venda do relatório ABC desde 01/11.</li>
+<li><b>Kits de Natal</b>: os 47 kits do ciclo 17, com estoque do saldo mais recente e vendas desde 22/09 (início das vendas). Giro = vendido desde 22/09 ÷ (estoque atual + vendido); ritmo = vendas desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. Kits não têm desconto ativo, então o potencial é a preço cheio. Os 11 kits Eudora vêm com preço zerado no saldo; para eles usei o preço médio de venda do relatório ABC desde 01/11.</li>
 <li><b>Lançamentos</b>: as 18 SKUs de lançamento, analisadas à parte; todas com desconto ativo (a regra dos 15% não vale para lançamentos; usei o desconto da campanha de lançamento). Como foram antecipados, a venda de 23 a 30/11 entra no giro: <b>estoque no lançamento</b> = estoque de 01/12 + venda antecipada; <b>giro desde o lançamento</b> = (antecipado + ciclo) ÷ estoque no lançamento. Ritmo, dias de estoque e sobra usam só a venda do ciclo.</li>
-<li><b>Estoque atual</b>: saldo de estoque de 03/12 por loja. Para calcular o giro, o estoque de partida é o estoque atual + o que já foi vendido (lançamentos: + venda antecipada).</li>
-<li><b>Vendido</b>: relatório ABC de venda por SKU e loja, 01/12 e 02/12 (dias inteiros) e 03/12 (até ~16h20).</li>
+<li><b>Estoque atual</b>: saldo de estoque mais recente por loja (${DATA.meta.gerado}). Para calcular o giro, o estoque de partida é o estoque atual + o que já foi vendido (lançamentos: + venda antecipada).</li>
+<li><b>Vendido</b>: relatório ABC de venda por SKU e loja, de ${DAYS[0]} a ${DAYS[ND-1]} (o último dia é parcial).</li>
 <li><b>Giro</b> = vendido ÷ (estoque atual + vendido).</li>
 <li><b>Ritmo</b>: ofertas = vendido ÷ ${nf1.format(DIAS_DEC)} dias do ciclo; lançamentos = vendido desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. <b>Ritmo vs VMD</b> (só ofertas) compara com a venda média diária histórica.</li>
 <li><b>Dias de estoque</b> = estoque atual ÷ ritmo. <b>Sobra projetada 25/12</b> = por loja, estoque atual − ritmo × ${nf1.format(DIAS_REST)} dias restantes (sem passar do estoque).</li>
@@ -302,7 +305,7 @@ function detail(i){const rows=F.filter(r=>r[0]===i&&storeOk(r[1]));const byP=new
   rows.forEach(r=>{const p=S[r[1]][2];if(!byP.has(p))byP.set(p,blank());addRow(byP.get(p),r,I[i][4]);const a=blank();addRow(a,r,I[i][4]);fin(a);byS.push(Object.assign(a,{loja:S[r[1]][1],bcps:S[r[1]][0],praca:p,canal:S[r[1]][3],st:status(a),stx:status(a)[2]}))});
   byP.forEach(fin);const pr=[...byP.entries()].map(([p,a])=>Object.assign(a,{praca:p}));
   const PC=[['praca','Praça','txt'],['v','Vendido total','n','hl'],['ea','Estoque atual','n','hl'],['giro','Giro','pct'],['lc','Lojas c/ estoque','n'],['lz','Lojas zeradas','n'],['dias','Dias de estoque','n'],['sobra','Sobra proj.','n']];
-  const SC=[['st','Situação','txt'],['loja','Loja','txt'],['bcps','BCPS','num'],['praca','Praça','txt'],['canal','Canal','txt'],['v','Vendido total','n','hl'],['ea','Estoque atual','n','hl']].concat(I[i][3]===1?[['qpre','Vend. 23–30/11','n']]:I[i][3]===2?[['qpre','Vend. 22/09–30/11','n']]:[]).concat([['q1','Vend. 01/12','n'],['q2','Vend. 02/12','n'],['q3','Vend. 03/12','n'],['giro','Giro','pct']].concat(I[i][3]?[]:[['vmd','VMD hist.','n1']]).concat([['dias','Dias de estoque','n'],['gproj','Giro proj. 25/12','pct'],['sobra','Sobra proj.','n']]));
+  const SC=[['st','Situação','txt'],['loja','Loja','txt'],['bcps','BCPS','num'],['praca','Praça','txt'],['canal','Canal','txt'],['v','Vendido total','n','hl'],['ea','Estoque atual','n','hl']].concat(I[i][3]===1?[['qpre','Vend. 23–30/11','n']]:I[i][3]===2?[['qpre','Vend. 22/09–30/11','n']]:[]).concat([...QK.map((k,j)=>[k,'Vend. '+dlab(j),'n']),['giro','Giro','pct']].concat(I[i][3]?[]:[['vmd','VMD hist.','n1']]).concat([['dias','Dias de estoque','n'],['gproj','Giro proj. 25/12','pct'],['sobra','Sobra proj.','n']]));
   const x=I[i];$('mbox').innerHTML=`<div class="toolbar"><div><h2 style="margin:0">${x[1]} <span class="pill">${x[0]}</span></h2><div class="count">${x[2]} · desconto ativo ${pct(x[4])}${x[5]?' · '+x[5]:''}</div></div><button id="close">Fechar</button></div>
   <h3>Por praça</h3>${table(pr,PC,'dp')}<h3>Por loja</h3>${table(byS,SC,'ds')}`;
   $('modal').classList.add('on');$('close').onclick=()=>$('modal').classList.remove('on');
