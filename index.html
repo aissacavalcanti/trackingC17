@@ -50,7 +50,9 @@ main{padding:16px 24px 48px}
 .kpi.hl .l,.kpi.hl .d,.kpi.hl .v{color:#fff}
 .kpi.hl .l{opacity:.9}
 .kpi .l{font-size:11px;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-.kpi .v{font-size:clamp(17px,1.55vw,24px);white-space:nowrap;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .v{font-size:clamp(17px,1.55vw,24px);overflow:hidden;text-overflow:ellipsis;}
+.kpis.days .kpi .v{font-size:clamp(14px,1.2vw,19px)}
+.kpi .v{white-space:nowrap;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}
 .kpi .d{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .meter{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:8px;margin:5px 0;font-size:13px}
 .meter .bar{height:10px;background:var(--track);border-radius:5px;position:relative;overflow:hidden}
@@ -116,20 +118,23 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <main id="main"></main>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="tip" id="tip"></div>
-<script src="dados1.js?v=202612041512"></script>
-<script src="dados2.js?v=202612041512"></script>
-<script src="dados3.js?v=202612041512"></script>
-<script src="dados4.js?v=202612041512"></script>
-<script src="dados5.js?v=202612041512"></script>
+<script src="dados1.js?v=202612071054"></script>
+<script src="dados2.js?v=202612071054"></script>
+<script src="dados3.js?v=202612071054"></script>
+<script src="dados4.js?v=202612071054"></script>
+<script src="dados5.js?v=202612071054"></script>
 <script type="module">
-const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612041512'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
+const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612071054'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
 const DIAS_DEC=DATA.meta.diasDec, DIAS_LANC=DATA.meta.diasLanc, DIAS_REST=DATA.meta.diasRest, GIRO_MIN=0.5;
 const DAYS=DATA.meta.dias, ND=DAYS.length, PARC=!!DATA.meta.parcial, QK=DAYS.map((d,j)=>'q'+(j+1)), FK=DAYS.map((d,j)=>'f'+(j+1)), FULL=PARC?ND-1:ND;
-const dlab=j=>DAYS[j]+(PARC&&j===ND-1?' (parcial)':'');
+const isDom=j=>{const [d,m]=DAYS[j].split('/').map(Number);return new Date(2026,m-1,d).getDay()===0};
+const dlab=j=>DAYS[j]+(isDom(j)?' (dom)':'')+(PARC&&j===ND-1?' (parcial)':'');
 const S=DATA.stores, I=DATA.items, F=DATA.facts;
 const nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brlC=v=>!isFinite(v)?'–':Math.abs(v)>=1e6?'R$ '+nf2.format(v/1e6)+' mi':Math.abs(v)>=1e4?'R$ '+nf0.format(v/1e3)+' mil':brl.format(v);
 const pct=v=>isFinite(v)?nf1.format(v*100)+'%':'–';
 const num=v=>isFinite(v)?nf0.format(v):'–';
 const st={praca:'',canal:'',loja:'',cat:'',q:'',tab:'geral',sort:{},lojaGrupo:'all',rkG:'all',rkM:'fc',rkN:'50',rgC:'',rgB:'',rgG:'all',rgM:'fc',rgN:'50',rgS:false};
@@ -242,14 +247,14 @@ function potTab(){const G=[compute(0),compute(1),compute(2)];const ps=uniq(G.fla
   ${table(rows,PC,'pot')}`}
 function rankPrep(rows,M){const met=M==='fc'?[...FK,'fc']:[...QK,'qc'];const tk=met[ND];
   met.forEach(k=>{[...rows].sort((a,b)=>b[k]-a[k]).forEach((r,j)=>r['r_'+k]=r[k]>0?j+1:null)});
-  const ka=met[FULL-2],kb=met[FULL-1];
-  rows.forEach(r=>{r.rank=r['r_'+tk];r.mov=(FULL>=2&&r['r_'+ka]&&r['r_'+kb])?r['r_'+ka]-r['r_'+kb]:null;
+  const CM=(DATA.meta.cmp&&DATA.meta.cmp.length===2)?DATA.meta.cmp:[FULL-2,FULL-1];const ka=met[CM[0]],kb=met[CM[1]];
+  rows.forEach(r=>{r.rank=r['r_'+tk];r.mov=(CM[0]>=0&&r['r_'+ka]&&r['r_'+kb])?r['r_'+ka]-r['r_'+kb]:null;
     const vals=met.slice(0,ND).map(k=>r[k]),mx=Math.max(...vals,1e-9);
     r.spk=`<span class="spk" title="${vals.map((v,j)=>dlab(j)+': '+(M==='fc'?brl.format(v):num(v))).join(' · ')}">${vals.map(v=>`<i style="height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</span>`});
   const TQ=rows.reduce((s,r)=>s+r.qc,0),TF=rows.reduce((s,r)=>s+r.fc,0);rows.forEach(r=>{r.shq=TQ>0?r.qc/TQ:NaN;r.shf=TF>0?r.fc/TF:NaN});
-  return{met,tk,TQ,TF,movLab:FULL>=2?`Variação ${DAYS[FULL-2]}→${DAYS[FULL-1]}`:'Variação'}}
+  return{met,tk,TQ,TF,movLab:CM[0]>=0?`Variação ${DAYS[CM[0]]}→${DAYS[CM[1]]}`:'Variação'}}
 function dayCols(){return [...QK.map((k,j)=>[k,'Un. '+dlab(j),'n']),...FK.map((k,j)=>[k,'Receita '+dlab(j)+' (R$)','brl'])]}
-function dayCards(rows,M,big){const fm=v=>M==='fc'?brl.format(v):num(v);return DAYS.map((d,j)=>{const k=M==='fc'?FK[j]:QK[j];return big(d,fm(rows.reduce((s,r)=>s+r[k],0)),PARC&&j===ND-1?'parcial':'dia inteiro')}).join('')}
+function dayCards(rows,M,big){const fm=v=>M==='fc'?brlC(v):num(v);return DAYS.map((d,j)=>{const k=M==='fc'?FK[j]:QK[j];return big(d+(isDom(j)?' · dom':''),fm(rows.reduce((s,r)=>s+r[k],0)),PARC&&j===ND-1?'parcial':isDom(j)?'domingo (poucas lojas abertas)':'dia inteiro')}).join('')}
 const sel=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`).join('')}</select>`;
 const big=(l,v,d,hl)=>`<div class="kpi ${hl?'hl':''}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||''}</div></div>`;
 function rkTab(){const G=st.rkG==='all'?[0,1,2]:[+st.rkG];const {byI}=compute(G);const M=st.rkM;
@@ -263,9 +268,9 @@ function rkTab(){const G=st.rkG==='all'?[0,1,2]:[+st.rkG];const {byI}=compute(G)
     ...dayCols(),['pm','Preço médio (R$)','brl'],['ea','Estoque atual','n'],['giro','Giro','pct']];
   LAST={rows:shown,cols:RC.filter(c=>c[0]!=='spk'),name:'mais_vendidos_campanhas',key:'rk'};
   return `<div class="card" style="margin-bottom:16px"><h2>Ranking dos mais vendidos desde 01/12 · campanhas do ciclo</h2><div class="hint">Ofertas regulares, lançamentos e kits. Lançamentos e kits contam só a venda a partir de 01/12. Os filtros do topo também valem aqui.</div>
-  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(172px,1fr))">${big('Receita no ciclo',brl.format(P.TF),'itens deste ranking',true)}${big('Unidades no ciclo',num(P.TQ),num(rows.length)+' itens com venda',true)}
-  ${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}${dayCards(rows,M,big)}</div></div>
-  <div class="toolbar"><span class="count">Grupo ${sel('rkG',st.rkG,[['all','Todos'],['0','Ofertas regulares'],['1','Lançamentos'],['2','Kits']])} &nbsp; Ranking por ${sel('rkM',st.rkM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rkN',st.rkN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['all','Todos']])} &nbsp; · "${P.movLab}" = posições que o item subiu ▲ ou caiu ▼ entre os dois últimos dias completos</span><button id="csv">Baixar CSV</button></div>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${big('Receita no ciclo',brlC(P.TF),'itens deste ranking',true)}${big('Unidades no ciclo',num(P.TQ),num(rows.length)+' itens com venda',true)}
+  ${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}</div><h3>Venda por dia</h3><div class="kpis days" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">${dayCards(rows,M,big)}</div></div>
+  <div class="toolbar"><span class="count">Grupo ${sel('rkG',st.rkG,[['all','Todos'],['0','Ofertas regulares'],['1','Lançamentos'],['2','Kits']])} &nbsp; Ranking por ${sel('rkM',st.rkM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rkN',st.rkN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['all','Todos']])} &nbsp; · "${P.movLab}" = posições que o item subiu ▲ ou caiu ▼ entre os dois últimos dias completos de venda normal (domingo fica de fora)</span><button id="csv">Baixar CSV</button></div>
   ${table(shown,RC,'rk',r=>`class="click" data-i="${r.i}"`,['rank','mov','pm','ea','giro'])}`}
 const GS=DATA.gskus||[],GA=DATA.gabc||[];const GN=['Oferta regular (ciclo 17)','Lançamento','Kit de Natal','Ciclo 17 sem desconto ativo','Fora do ciclo 17'];
 const SUPORTE=new Set(['Suporte À Venda','Embalagens']);
@@ -285,8 +290,8 @@ function rgTab(){const M=st.rgM;const q=st.q;const agg=new Map();
   LAST={rows:shown,cols:RC.filter(c=>c[0]!=='spk'),name:'ranking_geral',key:'rg'};
   const allC=uniq(GS.map(k=>k[2])),allB=uniq(GS.map(k=>k[4]).filter(Boolean));
   return `<div class="card" style="margin-bottom:16px"><h2>Ranking geral de vendas desde 01/12 · todos os itens</h2><div class="hint">Tudo o que foi vendido nas lojas da dCentros (relatório ABC), não só as campanhas do ciclo 17. Categoria, subcategoria e marca vêm da dSKU. Os filtros de praça, canal, loja e busca do topo valem aqui; use os seletores abaixo para categoria e marca.</div>
-  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(172px,1fr))">${big('Receita desde 01/12',brl.format(P.TF),num(rows.length)+' itens com venda',true)}${big('Unidades desde 01/12',num(P.TQ),'',true)}
-  ${big('Itens em campanha do ciclo',T>0?pct(camp/T):'–',(M==='fc'?'da receita':'das unidades')+' (ofertas, lançamentos e kits)')}${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}${dayCards(rows,M,big)}</div>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${big('Receita desde 01/12',brlC(P.TF),num(rows.length)+' itens com venda',true)}${big('Unidades desde 01/12',num(P.TQ),'',true)}
+  ${big('Itens em campanha do ciclo',T>0?pct(camp/T):'–',(M==='fc'?'da receita':'das unidades')+' (ofertas, lançamentos e kits)')}${big('Concentração do top 10',T>0?pct(top10/T):'–',M==='fc'?'da receita':'das unidades')}</div><h3>Venda por dia</h3><div class="kpis days" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">${dayCards(rows,M,big)}</div>
   <h3>${M==='fc'?'Receita':'Unidades'} por categoria</h3>${cats.slice(0,12).map(([c,v])=>`<div class="meter wide" data-tip="${c}: ${fm(v)} · ${T>0?pct(v/T):''}"><div>${c}</div><div class="bar"><span style="width:${v/cmx*100}%"></span></div><div class="fig">${fm(v)} · ${T>0?pct(v/T):''}</div></div>`).join('')}</div>
   <div class="toolbar"><span class="count">Categoria ${sel('rgC',st.rgC,[['','Todas'],...allC.map(c=>[c,c])])} &nbsp; Marca ${sel('rgB',st.rgB,[['','Todas'],...allB.map(c=>[c,c])])} &nbsp; Situação ${sel('rgG',st.rgG,[['all','Todas'],...GN.map((g,j)=>[String(j),g])])} &nbsp; Ranking por ${sel('rgM',st.rgM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rgN',st.rgN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['500','Top 500'],['all','Todos']])} &nbsp; <label><input type="checkbox" id="rgS" ${st.rgS?'checked':''}> incluir suporte à venda e embalagens (sacolas, catálogos, flaconetes, sachês, amostras)</label></span><button id="csv">Baixar CSV</button></div>
   ${table(shown,RC,'rg',null,['rank','mov','pm','lj'])}`}
