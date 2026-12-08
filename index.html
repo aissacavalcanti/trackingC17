@@ -118,13 +118,13 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <main id="main"></main>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="tip" id="tip"></div>
-<script src="dados1.js?v=202612071815"></script>
-<script src="dados2.js?v=202612071815"></script>
-<script src="dados3.js?v=202612071815"></script>
-<script src="dados4.js?v=202612071815"></script>
-<script src="dados5.js?v=202612071815"></script>
+<script src="dados1.js?v=202612081016"></script>
+<script src="dados2.js?v=202612081016"></script>
+<script src="dados3.js?v=202612081016"></script>
+<script src="dados4.js?v=202612081016"></script>
+<script src="dados5.js?v=202612081016"></script>
 <script type="module">
-const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612071815'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
+const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612081016'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
 const DIAS_DEC=DATA.meta.diasDec, DIAS_LANC=DATA.meta.diasLanc, DIAS_REST=DATA.meta.diasRest, GIRO_MIN=0.5;
 const DAYS=DATA.meta.dias, ND=DAYS.length, PARC=!!DATA.meta.parcial, QK=DAYS.map((d,j)=>'q'+(j+1)), FK=DAYS.map((d,j)=>'f'+(j+1)), FULL=PARC?ND-1:ND;
 const isDom=j=>{const [d,m]=DAYS[j].split('/').map(Number);return new Date(2026,m-1,d).getDay()===0};
@@ -299,7 +299,7 @@ function ajuda(){return `<div class="card note"><h2>Como ler</h2><ul>
 <li><b>Ofertas regulares</b>: itens do ciclo 17 (fora os lançamentos) com desconto ativo. Ficaram ativos só os descontos de <b>15% ou mais</b>, mais as exceções informadas: <b>Malbec Des Col V7 (9%)</b>, <b>The Blend EDP 100ml (10%, códigos 89281 e 47949)</b> <b>The Blend Amber Saffron EDP 100ml (13%, código 87842)</b> e <b>Lily Creme Acetinado 250g (20%, códigos 88203 e 48060)</b>. Os The Blend e o Lily 48060 não estão no arquivo de saldo, então o estoque deles é estimado pela cobertura menos as vendas. Mecânicas condicionadas (combo, compre e leve, compre 2+, progressiva, flash promo), boleto turbinado, live/in company e ações só de revendedor não contam como desconto ativo.</li>
 <li><b>Kits de Natal</b>: os 47 kits do ciclo 17, com estoque do saldo mais recente e vendas desde 22/09 (início das vendas). Giro = vendido desde 22/09 ÷ (estoque atual + vendido); ritmo = vendas desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. Kits não têm desconto ativo, então o potencial é a preço cheio. Os 11 kits Eudora vêm com preço zerado no saldo; para eles usei o preço médio de venda do relatório ABC desde 01/11.</li>
 <li><b>Lançamentos</b>: as 18 SKUs de lançamento, analisadas à parte; todas com desconto ativo (a regra dos 15% não vale para lançamentos; usei o desconto da campanha de lançamento). Como foram antecipados, a venda de 23 a 30/11 entra no giro: <b>estoque no lançamento</b> = estoque de 01/12 + venda antecipada; <b>giro desde o lançamento</b> = (antecipado + ciclo) ÷ estoque no lançamento. Ritmo, dias de estoque e sobra usam só a venda do ciclo.</li>
-<li><b>Estoque atual</b>: saldo de estoque mais recente por loja (${DATA.meta.gerado}). Para calcular o giro, o estoque de partida é o estoque atual + o que já foi vendido (lançamentos: + venda antecipada).</li>
+<li><b>Estoque atual</b>: saldo de estoque mais recente por loja (${DATA.meta.gerado}). No saldo de 08/12 não vieram os 47 kits de Natal e 12 lançamentos (linha Cuide-se Bem Suspiros, Coffee e outros); para eles usei o saldo de 07/12 às 18h menos as vendas feitas depois. Para calcular o giro, o estoque de partida é o estoque atual + o que já foi vendido (lançamentos: + venda antecipada).</li>
 <li><b>Vendido</b>: relatório ABC de venda por SKU e loja, de ${DAYS[0]} a ${DAYS[ND-1]} (o último dia é parcial).</li>
 <li><b>Giro</b> = vendido ÷ (estoque atual + vendido).</li>
 <li><b>Ritmo</b>: ofertas = vendido ÷ ${nf1.format(DIAS_DEC)} dias do ciclo; lançamentos = vendido desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. <b>Ritmo vs VMD</b> (só ofertas) compara com a venda média diária histórica.</li>
