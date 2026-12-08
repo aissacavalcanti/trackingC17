@@ -23,7 +23,7 @@ O painel é um arquivo só, sem dependências externas: também abre direto no n
 - **Lojas:** estoque, venda e giro por loja (todos os grupos juntos ou ofertas, lançamentos e kits separados), além da participação desses itens no faturamento da loja.
 - Os filtros de praça, canal, loja, categoria e busca valem em todas as abas.
 
-## Base dos dados (atualizado em 08/12/2026 às ~10h15)
+## Base dos dados (atualizado em 08/12/2026 às ~13h20)
 
 - **Lojas:** PDVs da aba dCentros (dCentro atualizada), com praça e canal de lá.
 - **Estoque atual:** saldo de estoque de 08/12 por loja (itens do ciclo em oferta e lançamentos). Giro = vendido ÷ (estoque atual + vendido).
