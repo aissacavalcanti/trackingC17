@@ -111,6 +111,7 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
   <button class="tab" data-t="kit">Kits</button>
   <button class="tab" data-t="rk">Mais vendidos (campanhas)</button>
   <button class="tab" data-t="rg">Ranking geral</button>
+  <button class="tab" data-t="rp">Rupturas</button>
   <button class="tab" data-t="pot">Potencial por praça</button>
   <button class="tab" data-t="lojas">Lojas</button>
   <button class="tab" data-t="ajuda">Como ler</button>
@@ -118,13 +119,13 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <main id="main"></main>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="tip" id="tip"></div>
-<script src="dados1.js?v=202612081016"></script>
-<script src="dados2.js?v=202612081016"></script>
-<script src="dados3.js?v=202612081016"></script>
-<script src="dados4.js?v=202612081016"></script>
-<script src="dados5.js?v=202612081016"></script>
+<script src="dados1.js?v=202612081048"></script>
+<script src="dados2.js?v=202612081048"></script>
+<script src="dados3.js?v=202612081048"></script>
+<script src="dados4.js?v=202612081048"></script>
+<script src="dados5.js?v=202612081048"></script>
 <script type="module">
-const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612081016'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
+const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612081048'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
 const DIAS_DEC=DATA.meta.diasDec, DIAS_LANC=DATA.meta.diasLanc, DIAS_REST=DATA.meta.diasRest, GIRO_MIN=0.5;
 const DAYS=DATA.meta.dias, ND=DAYS.length, PARC=!!DATA.meta.parcial, QK=DAYS.map((d,j)=>'q'+(j+1)), FK=DAYS.map((d,j)=>'f'+(j+1)), FULL=PARC?ND-1:ND;
 const isDom=j=>{const [d,m]=DAYS[j].split('/').map(Number);return new Date(2026,m-1,d).getDay()===0};
@@ -137,7 +138,7 @@ const nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFraction
 const brlC=v=>!isFinite(v)?'–':Math.abs(v)>=1e6?'R$ '+nf2.format(v/1e6)+' mi':Math.abs(v)>=1e4?'R$ '+nf0.format(v/1e3)+' mil':brl.format(v);
 const pct=v=>isFinite(v)?nf1.format(v*100)+'%':'–';
 const num=v=>isFinite(v)?nf0.format(v):'–';
-const st={praca:'',canal:'',loja:'',cat:'',q:'',tab:'geral',sort:{},lojaGrupo:'all',rkG:'all',rkM:'fc',rkN:'50',rgC:'',rgB:'',rgG:'all',rgM:'fc',rgN:'50',rgS:false};
+const st={praca:'',canal:'',loja:'',cat:'',q:'',tab:'geral',sort:{},lojaGrupo:'all',rkG:'all',rkM:'fc',rkN:'50',rgC:'',rgB:'',rgG:'all',rgM:'fc',rgN:'50',rgS:false,rpN:'30',rpC:'giro',rpG:'all',rpV:'skus'};
 const $=id=>document.getElementById(id);
 document.getElementById('meta').textContent=`Período: ${DAYS[0]} a ${DAYS[ND-1]}/2026 · atualizado em ${DATA.meta.gerado}`;
 function uniq(a){return [...new Set(a)].sort((x,y)=>x.localeCompare(y,'pt-BR'))}
@@ -295,6 +296,35 @@ function rgTab(){const M=st.rgM;const q=st.q;const agg=new Map();
   <h3>${M==='fc'?'Receita':'Unidades'} por categoria</h3>${cats.slice(0,12).map(([c,v])=>`<div class="meter wide" data-tip="${c}: ${fm(v)} · ${T>0?pct(v/T):''}"><div>${c}</div><div class="bar"><span style="width:${v/cmx*100}%"></span></div><div class="fig">${fm(v)} · ${T>0?pct(v/T):''}</div></div>`).join('')}</div>
   <div class="toolbar"><span class="count">Categoria ${sel('rgC',st.rgC,[['','Todas'],...allC.map(c=>[c,c])])} &nbsp; Marca ${sel('rgB',st.rgB,[['','Todas'],...allB.map(c=>[c,c])])} &nbsp; Situação ${sel('rgG',st.rgG,[['all','Todas'],...GN.map((g,j)=>[String(j),g])])} &nbsp; Ranking por ${sel('rgM',st.rgM,[['fc','Receita'],['qc','Unidades']])} &nbsp; Mostrar ${sel('rgN',st.rgN,[['20','Top 20'],['50','Top 50'],['100','Top 100'],['500','Top 500'],['all','Todos']])} &nbsp; <label><input type="checkbox" id="rgS" ${st.rgS?'checked':''}> incluir suporte à venda e embalagens (sacolas, catálogos, flaconetes, sachês, amostras)</label></span><button id="csv">Baixar CSV</button></div>
   ${table(shown,RC,'rg',null,['rank','mov','pm','lj'])}`}
+function rpTab(){const N=+st.rpN,G=st.rpG==='all'?[0,1,2]:[+st.rpG];
+  const all=compute([0,1,2]);
+  const stores=[...all.byS.entries()].map(([s,a])=>({s,giro:a.giro,fat:a.fat,v:a.v})).filter(x=>x.v>0);
+  stores.sort((a,b)=>st.rpC==='fat'?b.fat-a.fat:b.giro-a.giro);
+  const top=stores.slice(0,N);const TS=new Set(top.map(x=>x.s));const srank=new Map(top.map((x,j)=>[x.s,j+1]));
+  // ritmo médio por SKU e canal (lojas com venda), para estimar demanda de lojas zeradas sem histórico
+  const ritOf=r=>{const L=I[r[0]][3]>0,qc=r[4].reduce((s,x)=>s+x,0),vw=L?(r[8]||0)+qc:qc;return vw/(L?DIAS_LANC:DIAS_DEC)};
+  const avg=new Map(),rede=new Map();
+  for(const r of F){const k=r[0]+'|'+S[r[1]][3],rt=ritOf(r);if(rt>0){const a=avg.get(k)||[0,0];a[0]+=rt;a[1]++;avg.set(k,a)}
+    rede.set(r[0],(rede.get(r[0])||0)+r[3])}
+  const byI=new Map(),byS=new Map();let pairs=[];
+  for(const r of F){const i=r[0];if(!TS.has(r[1])||!G.includes(I[i][3])||!itemOk(i))continue;if(r[3]>0)continue;
+    let d=Math.max(ritOf(r),r[6]||0),src='loja';if(d<=0){const a=avg.get(i+'|'+S[r[1]][3]);if(a){d=a[0]/a[1];src='média do canal'}}
+    if(d<=0)continue;const pr=r[7]||0,ds=I[i][4]||0,un=d*DIAS_REST,rec=un*pr*(1-ds);
+    pairs.push({i,s:r[1],d,un,rec,src});
+    let a=byI.get(i);if(!a){a={i,lj:0,d:0,un:0,rec:0};byI.set(i,a)}a.lj++;a.d+=d;a.un+=un;a.rec+=rec;
+    let b=byS.get(r[1]);if(!b){b={s:r[1],n:0,d:0,un:0,rec:0};byS.set(r[1],b)}b.n++;b.d+=d;b.un+=un;b.rec+=rec}
+  const TR=pairs.reduce((s,p)=>s+p.rec,0),TU=pairs.reduce((s,p)=>s+p.un,0),TD=pairs.reduce((s,p)=>s+p.d,0);
+  const irows=[...byI.values()].map(a=>Object.assign(a,{base:I[a.i][7]?'Estimado (cobertura − vendas)':'Saldo',cod:I[a.i][0],desc:I[a.i][1],cat:I[a.i][2],grp:['Oferta regular','Lançamento','Kit'][I[a.i][3]],dsc:I[a.i][4],rede:rede.get(a.i)||0,sh:TR>0?a.rec/TR:NaN}));
+  const srows=[...byS.values()].map(b=>Object.assign(b,{loja:S[b.s][1],bcps:S[b.s][0],praca:S[b.s][2],canal:S[b.s][3],pos:srank.get(b.s),giro:all.byS.get(b.s).giro,fat:all.byS.get(b.s).fat,sh:TR>0?b.rec/TR:NaN}));
+  const IC=[['cod','Código','num'],['desc','Descrição','desc'],['grp','Grupo','txt'],['cat','Categoria','txt'],['dsc','Desconto ativo','pct'],['lj',`Lojas zeradas (de ${N})`,'n','hl'],['d','Demanda perdida (un/dia)','n1'],['un','Perda projetada até 25/12 (un)','n'],['rec','Perda de receita projetada (R$)','brl','hl'],['sh','% da perda','pct'],['rede','Estoque na rede (todas as lojas)','n'],['base','Base do estoque','txt']];
+  const SCo=[['pos','Posição no top','num'],['loja','Loja','txt'],['bcps','BCPS','num'],['praca','Praça','txt'],['canal','Canal','txt'],['giro','Giro da loja','pct'],['fat','Faturamento no período (R$)','brl'],['n','SKUs zerados','n','hl'],['d','Demanda perdida (un/dia)','n1'],['un','Perda projetada (un)','n'],['rec','Perda de receita projetada (R$)','brl','hl'],['sh','% da perda','pct']];
+  if(!st.sort.rpi)st.sort.rpi={k:'rec',dir:-1};if(!st.sort.rps)st.sort.rps={k:'rec',dir:-1};
+  const view=st.rpV;LAST=view==='lojas'?{rows:srows,cols:SCo,name:'rupturas_por_loja',key:'rps'}:{rows:irows,cols:IC,name:'rupturas_por_sku',key:'rpi'};
+  return `<div class="card" style="margin-bottom:16px"><h2>Rupturas nas top ${N} lojas · demanda perdida</h2><div class="hint">SKUs de ofertas, lançamentos e kits com <b>estoque zerado</b> nas ${N} lojas de ${st.rpC==='fat'?'maior faturamento':'maior giro'} (dentro dos filtros de praça e canal). Demanda perdida por dia = maior valor entre a venda média diária da loja no ciclo e a VMD histórica; sem histórico na loja, usa a média das lojas do mesmo canal que venderam o item. Perda projetada = demanda × ${nf1.format(DIAS_REST)} dias até 25/12, ao preço com desconto. Itens que não vêm no arquivo de saldo (The Blend e Lily 48060) têm estoque estimado e podem aparecer zerados sem estar; confira a coluna Base do estoque.</div>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${big('Perda de receita projetada até 25/12',brlC(TR),'se as rupturas não forem repostas',true)}${big('Perda projetada (unidades)',num(TU),'até 25/12',true)}
+  ${big('Demanda perdida por dia',num(TD)+' un','soma das rupturas')}${big('Rupturas (loja × SKU)',num(pairs.length),num(byI.size)+' SKUs em '+num(byS.size)+' lojas')}</div></div>
+  <div class="toolbar"><span class="count">Top ${sel('rpN',st.rpN,[['10','10 lojas'],['30','30 lojas'],['50','50 lojas']])} &nbsp; Critério ${sel('rpC',st.rpC,[['giro','Maior giro'],['fat','Maior faturamento']])} &nbsp; Grupo ${sel('rpG',st.rpG,[['all','Todos'],['0','Ofertas regulares'],['1','Lançamentos'],['2','Kits']])} &nbsp; Ver ${sel('rpV',st.rpV,[['skus','Por SKU'],['lojas','Por loja']])} &nbsp; · clique no SKU para ver onde há estoque para transferir</span><button id="csv">Baixar CSV</button></div>
+  ${view==='lojas'?table(srows,SCo,'rps',null,['pos','giro']):table(irows,IC,'rpi',r=>`class="click" data-i="${r.i}"`,['dsc'])}`}
 function ajuda(){return `<div class="card note"><h2>Como ler</h2><ul>
 <li><b>Ofertas regulares</b>: itens do ciclo 17 (fora os lançamentos) com desconto ativo. Ficaram ativos só os descontos de <b>15% ou mais</b>, mais as exceções informadas: <b>Malbec Des Col V7 (9%)</b>, <b>The Blend EDP 100ml (10%, códigos 89281 e 47949)</b> <b>The Blend Amber Saffron EDP 100ml (13%, código 87842)</b> e <b>Lily Creme Acetinado 250g (20%, códigos 88203 e 48060)</b>. Os The Blend e o Lily 48060 não estão no arquivo de saldo, então o estoque deles é estimado pela cobertura menos as vendas. Mecânicas condicionadas (combo, compre e leve, compre 2+, progressiva, flash promo), boleto turbinado, live/in company e ações só de revendedor não contam como desconto ativo.</li>
 <li><b>Kits de Natal</b>: os 47 kits do ciclo 17, com estoque do saldo mais recente e vendas desde 22/09 (início das vendas). Giro = vendido desde 22/09 ÷ (estoque atual + vendido); ritmo = vendas desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. Kits não têm desconto ativo, então o potencial é a preço cheio. Os 11 kits Eudora vêm com preço zerado no saldo; para eles usei o preço médio de venda do relatório ABC desde 01/11.</li>
@@ -304,7 +334,7 @@ function ajuda(){return `<div class="card note"><h2>Como ler</h2><ul>
 <li><b>Giro</b> = vendido ÷ (estoque atual + vendido).</li>
 <li><b>Ritmo</b>: ofertas = vendido ÷ ${nf1.format(DIAS_DEC)} dias do ciclo; lançamentos = vendido desde 23/11 ÷ ${nf1.format(DIAS_LANC)} dias. <b>Ritmo vs VMD</b> (só ofertas) compara com a venda média diária histórica.</li>
 <li><b>Dias de estoque</b> = estoque atual ÷ ritmo. <b>Sobra projetada 25/12</b> = por loja, estoque atual − ritmo × ${nf1.format(DIAS_REST)} dias restantes (sem passar do estoque).</li>
-<li><b>Giro projetado até 25/12</b> = (vendido + o que deve vender até 25/12 no ritmo atual) ÷ estoque inicial.</li><li><b>Situação</b>: ⛔ Esgotado (vendeu e zerou) · ▲ Risco de ruptura (o estoque acaba antes de 25/12 no ritmo atual) · ▼ Giro baixo (giro projetado até 25/12 abaixo de 50%) · ○ Sem venda · ● No ritmo (giro projetado de 50% ou mais, sem faltar estoque).</li><li><b>Mais vendidos</b>: ranking dos itens (ofertas, lançamentos e kits) pela venda no ciclo desde 01/12, em receita ou unidades, com a venda de cada dia, a evolução em mini barras e quanto o item subiu ou caiu no ranking de 02/12 para 03/12.</li><li><b>Ranking geral</b>: tudo o que foi vendido nas lojas desde 01/12 (relatório ABC), com categoria, subcategoria e marca da dSKU e a situação do item no ciclo 17 (em oferta, lançamento, kit, ciclo sem desconto ativo ou fora do ciclo). Suporte à venda e embalagens (sacolas, catálogos, amostras, flaconetes, sachês e demonstradores) ficam fora por padrão. Estojos (ESTJ) contam como Gifts.</li><li><b>Potencial por praça</b>: potencial de receita = estoque atual × preço × (1 − desconto ativo); receita projetada = parte desse estoque que deve vender até 25/12 no ritmo atual.</li>
+<li><b>Giro projetado até 25/12</b> = (vendido + o que deve vender até 25/12 no ritmo atual) ÷ estoque inicial.</li><li><b>Situação</b>: ⛔ Esgotado (vendeu e zerou) · ▲ Risco de ruptura (o estoque acaba antes de 25/12 no ritmo atual) · ▼ Giro baixo (giro projetado até 25/12 abaixo de 50%) · ○ Sem venda · ● No ritmo (giro projetado de 50% ou mais, sem faltar estoque).</li><li><b>Mais vendidos</b>: ranking dos itens (ofertas, lançamentos e kits) pela venda no ciclo desde 01/12, em receita ou unidades, com a venda de cada dia, a evolução em mini barras e quanto o item subiu ou caiu no ranking de 02/12 para 03/12.</li><li><b>Ranking geral</b>: tudo o que foi vendido nas lojas desde 01/12 (relatório ABC), com categoria, subcategoria e marca da dSKU e a situação do item no ciclo 17 (em oferta, lançamento, kit, ciclo sem desconto ativo ou fora do ciclo). Suporte à venda e embalagens (sacolas, catálogos, amostras, flaconetes, sachês e demonstradores) ficam fora por padrão. Estojos (ESTJ) contam como Gifts.</li><li><b>Rupturas</b>: SKUs das campanhas (ofertas, lançamentos e kits) com estoque zerado nas top 30 lojas (por giro ou faturamento). A demanda perdida por dia é a maior entre a venda média diária da loja no ciclo e a VMD histórica; sem histórico, usa a média das lojas do mesmo canal. A perda projetada multiplica essa demanda pelos dias até 25/12, ao preço com desconto. A coluna Estoque na rede mostra quanto o item tem nas outras lojas, para avaliar transferência.</li><li><b>Potencial por praça</b>: potencial de receita = estoque atual × preço × (1 − desconto ativo); receita projetada = parte desse estoque que deve vender até 25/12 no ritmo atual.</li>
 <li>Lojas: só PDVs da aba dCentros (praça e canal de lá). Os filtros de praça, canal, loja, categoria e busca valem para todas as abas.</li></ul></div>`}
 function detail(i){const rows=F.filter(r=>r[0]===i&&storeOk(r[1]));const byP=new Map(),byS=[];
   rows.forEach(r=>{const p=S[r[1]][2];if(!byP.has(p))byP.set(p,blank());addRow(byP.get(p),r,I[i][4]);const a=blank();addRow(a,r,I[i][4]);fin(a);byS.push(Object.assign(a,{loja:S[r[1]][1],bcps:S[r[1]][0],praca:p,canal:S[r[1]][3],st:status(a),stx:status(a)[2]}))});
@@ -323,11 +353,11 @@ function csv(){const {rows,cols,name}=LAST;const esc=v=>{v=v==null?'':String(v);
   const txt='﻿'+cols.map(c=>esc(c[1])).join(';')+'\n'+rows.map(r=>cols.map(c=>esc(val(c,r))).join(';')).join('\n')+tr;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click()}
 function render(){const m=$('main');
-  m.innerHTML=st.tab==='geral'?geral():st.tab==='of'?itensTab(0):st.tab==='la'?itensTab(1):st.tab==='kit'?itensTab(2):st.tab==='lojas'?lojasTab():st.tab==='pot'?potTab():st.tab==='rk'?rkTab():st.tab==='rg'?rgTab():ajuda();
+  m.innerHTML=st.tab==='geral'?geral():st.tab==='of'?itensTab(0):st.tab==='la'?itensTab(1):st.tab==='kit'?itensTab(2):st.tab==='lojas'?lojasTab():st.tab==='pot'?potTab():st.tab==='rk'?rkTab():st.tab==='rg'?rgTab():st.tab==='rp'?rpTab():ajuda();
   m.querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>detail(+tr.dataset.i));
   m.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.closest('table').dataset.key;if(!k)return;const cur=st.sort[k]||{k:'v',dir:-1};st.sort[k]={k:th.dataset.k,dir:cur.k===th.dataset.k?-cur.dir:-1};render()});
   if($('csv'))$('csv').onclick=csv; if($('lg'))$('lg').onchange=e=>{st.lojaGrupo=e.target.value;render()};
-  [['rkG','rkG'],['rkM','rkM'],['rkN','rkN'],['rgC','rgC'],['rgB','rgB'],['rgG','rgG'],['rgM','rgM'],['rgN','rgN']].forEach(([id,k])=>{if($(id))$(id).onchange=e=>{st[k]=e.target.value;if(k==='rkM')delete st.sort.rk;if(k==='rgM')delete st.sort.rg;render()}});
+  [['rkG','rkG'],['rkM','rkM'],['rkN','rkN'],['rgC','rgC'],['rgB','rgB'],['rgG','rgG'],['rgM','rgM'],['rgN','rgN'],['rpN','rpN'],['rpC','rpC'],['rpG','rpG'],['rpV','rpV']].forEach(([id,k])=>{if($(id))$(id).onchange=e=>{st[k]=e.target.value;if(k==='rkM')delete st.sort.rk;if(k==='rgM')delete st.sort.rg;render()}});
   if($('rgS'))$('rgS').onchange=e=>{st.rgS=e.target.checked;render()};
   m.querySelectorAll('[data-tip]').forEach(el=>{el.onmousemove=e=>{const t=$('tip');t.textContent=el.dataset.tip;t.style.display='block';t.style.left=(e.clientX+12)+'px';t.style.top=(e.clientY+12)+'px'};el.onmouseleave=()=>$('tip').style.display='none'})}
 render();

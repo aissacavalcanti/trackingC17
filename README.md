@@ -18,6 +18,7 @@ O painel é um arquivo só, sem dependências externas: também abre direto no n
 - **Kits:** os 47 kits de Natal do ciclo, com estoque do saldo de kits de 02/12, vendas desde 22/09 e giro por item, praça e loja.
 - **Mais vendidos:** ranking dos itens por receita ou unidades vendidas no ciclo desde 01/12, com a venda de cada dia, a evolução em mini barras e a variação de posição no ranking.
 - **Ranking geral:** tudo o que foi vendido nas lojas desde 01/12 (não só as campanhas), com categoria, subcategoria e marca da dSKU.
+- **Rupturas:** SKUs das campanhas zerados nas top 30 lojas (por giro ou faturamento), demanda perdida por dia e perda de receita projetada até 25/12, com o estoque disponível na rede para transferência.
 - **Potencial por praça:** cards com os totais (potencial total, ofertas, lançamentos, preço cheio, receita projetada e conversão) e potencial de receita do estoque disponível (preço com desconto) e receita projetada até 25/12, separando ofertas regulares, lançamentos e kits.
 - **Lojas:** estoque, venda e giro por loja (todos os grupos juntos ou ofertas, lançamentos e kits separados), além da participação desses itens no faturamento da loja.
 - Os filtros de praça, canal, loja, categoria e busca valem em todas as abas.
