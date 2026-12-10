@@ -119,13 +119,13 @@ td.desc{white-space:normal;min-width:220px;max-width:340px}
 <main id="main"></main>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="tip" id="tip"></div>
-<script src="dados1.js?v=202612101045"></script>
-<script src="dados2.js?v=202612101045"></script>
-<script src="dados3.js?v=202612101045"></script>
-<script src="dados4.js?v=202612101045"></script>
-<script src="dados5.js?v=202612101045"></script>
+<script src="dados1.js?v=202612101352"></script>
+<script src="dados2.js?v=202612101352"></script>
+<script src="dados3.js?v=202612101352"></script>
+<script src="dados4.js?v=202612101352"></script>
+<script src="dados5.js?v=202612101352"></script>
 <script type="module">
-const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612101045'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
+const DATA=await (async()=>{const P=window.DADOS||[];if(P.length!==5||P.some(x=>!x)){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900\'>Faltam arquivos de dados (dados1.js a dados5.js) na mesma pasta do index.html.</div>');throw new Error('dados ausentes')}const u=Uint8Array.from(atob(P.join('')),c=>c.charCodeAt(0));const t=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const J=JSON.parse(t);if(J.meta.versao!=='202612101352'){document.body.insertAdjacentHTML('afterbegin','<div style=\'padding:16px;background:#fde8e8;color:#900;font-weight:600\'>Os arquivos dados1.js a dados5.js não são da mesma versão deste index.html. Substitua todos os 6 arquivos no GitHub e recarregue a página com Ctrl+F5.</div>')}return J})();
 const DIAS_DEC=DATA.meta.diasDec, DIAS_LANC=DATA.meta.diasLanc, DIAS_REST=DATA.meta.diasRest, GIRO_MIN=0.5;
 const DAYS=DATA.meta.dias, ND=DAYS.length, PARC=!!DATA.meta.parcial, QK=DAYS.map((d,j)=>'q'+(j+1)), FK=DAYS.map((d,j)=>'f'+(j+1)), FULL=PARC?ND-1:ND;
 const isDom=j=>{const [d,m]=DAYS[j].split('/').map(Number);return new Date(2026,m-1,d).getDay()===0};
