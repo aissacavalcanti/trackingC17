@@ -23,11 +23,11 @@ O painel é um arquivo só, sem dependências externas: também abre direto no n
 - **Lojas:** estoque, venda e giro por loja (todos os grupos juntos ou ofertas, lançamentos e kits separados), além da participação desses itens no faturamento da loja.
 - Os filtros de praça, canal, loja, categoria e busca valem em todas as abas.
 
-## Base dos dados (atualizado em 10/12/2026 às ~13h50)
+## Base dos dados (atualizado em 11/12/2026 às ~10h00)
 
 - **Lojas:** PDVs da aba dCentros (dCentro atualizada), com praça e canal de lá.
-- **Estoque atual:** saldo de estoque de 10/12 por loja (itens do ciclo em oferta e lançamentos). Giro = vendido ÷ (estoque atual + vendido).
-- **Vendas:** relatório ABC de 01/12 a 10/12 (último dia parcial). Para os lançamentos também entra a venda antecipada de 23 a 30/11; para os kits de Natal, as vendas desde 22/09.
+- **Estoque atual:** saldo de estoque de 11/12 por loja (itens do ciclo em oferta e lançamentos). Giro = vendido ÷ (estoque atual + vendido).
+- **Vendas:** relatório ABC de 01/12 a 11/12 (último dia parcial). Para os lançamentos também entra a venda antecipada de 23 a 30/11; para os kits de Natal, as vendas desde 22/09.
 - **Descontos ativos:** ofertas regulares só com desconto de 15% ou mais, mais as exceções informadas: Malbec Des Col V7 (9%), The Blend EDP 100ml (10%), The Blend Amber Saffron (13%) e Lily Creme Acetinado 250g (20%, códigos 88203 e 48060). Mecânicas condicionadas (combo, compre e leve, compre 2+, progressiva, flash promo), boleto turbinado, live/in company e ações de revendedor não contam. Lançamentos: todos com desconto ativo (desconto da campanha de lançamento).
 - **Situação do item:** Risco de ruptura = o estoque acaba antes de 25/12 no ritmo atual; Giro baixo = giro projetado até 25/12 abaixo de 50%; No ritmo = giro projetado de 50% ou mais sem faltar estoque.
 
